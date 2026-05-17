@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAIGO LINK｜地域密着・介護施設マッチングプラットフォーム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#faf7f2;
+  --warm:#f0ebe0;
+  --warm2:#e4ddd0;
+  --warm3:#d4ccc0;
+  --ink:#1e1a14;
+  --ink2:#3a3428;
+  --ink3:#7a7060;
+  --teal:#1a5c58;
+  --teal2:#267870;
+  --teal3:#3a9e96;
+  --teal-pale:#eaf5f4;
+  --gold:#b8903a;
+  --gold2:#d4aa58;
+  --gold-pale:#faf3e4;
+  --red:#a03030;
+  --border:rgba(30,26,20,.10);
+  --border2:rgba(30,26,20,.18);
+  --r:3px;
+  --serif:'Cormorant Garamond',serif;
+  --sans:'Zen Kaku Gothic New',sans-serif;
+  --mono:'DM Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.75;overflow-x:hidden}
+
+/* ─── HEADER ─── */
+header{background:var(--ink);padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:14px}
+.logo-mark{width:38px;height:38px;border:1.5px solid var(--teal3);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.logo-mark svg{width:18px;height:18px}
+.logo-name{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--cream);letter-spacing:.14em;font-style:italic}
+.logo-tag{font-size:9px;color:var(--teal3);letter-spacing:.24em;display:block;margin-top:-3px;font-weight:300}
+.hdr-nav{display:flex;gap:6px;align-items:center}
+.hdr-btn{font-family:var(--sans);font-size:11px;letter-spacing:.1em;padding:7px 16px;border-radius:var(--r);cursor:pointer;transition:.2s;font-weight:500}
+.hdr-btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7)}
+.hdr-btn.ghost:hover{border-color:var(--teal3);color:var(--teal3)}
+.hdr-btn.cta{background:var(--teal2);border:1px solid var(--teal2);color:white;font-weight:700}
+.hdr-btn.cta:hover{background:var(--teal3)}
+
+/* ─── MODE TABS ─── */
+.mode-bar{background:var(--ink2);border-bottom:2px solid rgba(255,255,255,.06);display:flex;justify-content:center;gap:0;position:sticky;top:64px;z-index:99}
+.mode-tab{font-family:var(--sans);font-size:12px;letter-spacing:.1em;padding:12px 32px;border:none;background:transparent;color:rgba(250,247,242,.45);cursor:pointer;border-bottom:3px solid transparent;transition:.2s;font-weight:500}
+.mode-tab.active{color:var(--teal3);border-bottom-color:var(--teal3);font-weight:700;background:rgba(58,158,150,.06)}
+.mode-tab:hover:not(.active){color:rgba(250,247,242,.7)}
+.mode-panel{display:none}
+.mode-panel.active{display:block}
+
+/* ─── HERO ─── */
+.hero{position:relative;min-height:90vh;display:flex;align-items:center;overflow:hidden;background:var(--ink)}
+.hero-bg{position:absolute;inset:0;background:
+  radial-gradient(ellipse at 20% 60%, rgba(26,92,88,.35) 0%, transparent 55%),
+  radial-gradient(ellipse at 80% 30%, rgba(184,144,58,.12) 0%, transparent 50%),
+  radial-gradient(ellipse at 50% 100%, rgba(26,92,88,.2) 0%, transparent 40%);
+}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;opacity:.5}
+.hero-inner{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:6rem 2.5rem 5rem;width:100%}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:2rem}
+.eyebrow-line{width:40px;height:1px;background:var(--teal3)}
+.eyebrow-text{font-size:10px;letter-spacing:.4em;color:var(--teal3);font-weight:300}
+.hero-catch{font-family:var(--serif);font-size:clamp(38px,6vw,72px);color:var(--cream);line-height:1.15;letter-spacing:.04em;margin-bottom:1.25rem;font-weight:300}
+.hero-catch em{color:var(--teal3);font-style:italic}
+.hero-catch strong{font-weight:600;color:white}
+.hero-sub{font-size:13px;color:rgba(250,247,242,.55);max-width:500px;line-height:2;font-weight:300;margin-bottom:2.5rem}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-btn{font-family:var(--sans);font-size:12px;letter-spacing:.14em;padding:13px 28px;border-radius:var(--r);cursor:pointer;transition:.25s;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.hero-btn.primary{background:var(--teal2);color:white;border:1px solid var(--teal2)}
+.hero-btn.primary:hover{background:var(--teal3);border-color:var(--teal3)}
+.hero-btn.secondary{background:transparent;color:rgba(250,247,242,.8);border:1px solid rgba(250,247,242,.25)}
+.hero-btn.secondary:hover{border-color:var(--teal3);color:var(--teal3)}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,.08)}
+.stat{text-align:left}
+.stat-num{font-family:var(--sans);font-size:44px;color:var(--teal3);font-weight:200;line-height:1;letter-spacing:-.02em}
+.stat-unit{font-size:11px;color:rgba(250,247,242,.4);letter-spacing:.12em;margin-top:4px;font-weight:300}
+
+/* ─── SECTION ─── */
+.section{padding:5rem 2.5rem}
+.section-inner{max-width:1000px;margin:0 auto}
+.section-eyebrow{font-size:9px;letter-spacing:.35em;color:var(--teal2);font-weight:500;margin-bottom:.75rem}
+.section-title{font-family:var(--serif);font-size:clamp(26px,4vw,44px);font-weight:300;line-height:1.25;letter-spacing:.04em;margin-bottom:1rem}
+.section-title em{color:var(--teal2);font-style:italic}
+.cta-text .section-title em{color:var(--gold);font-style:italic}
+.section-desc{font-size:13px;color:var(--ink3);line-height:2;max-width:540px;font-weight:300}
+
+/* ─── PROBLEM ─── */
+.problem-section{background:var(--warm)}
+.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem;align-items:start}
+.problem-side{padding:2rem;border-radius:var(--r)}
+.problem-side.facility{background:var(--cream);border:1px solid var(--border);border-top:3px solid var(--red)}
+.problem-side.family{background:var(--cream);border:1px solid var(--border);border-top:3px solid var(--gold)}
+.problem-label{font-size:10px;letter-spacing:.2em;font-weight:700;margin-bottom:1rem}
+.problem-label.facility{color:var(--red)}
+.problem-label.family{color:var(--gold)}
+.problem-title{font-family:var(--serif);font-size:20px;font-weight:600;margin-bottom:1rem;line-height:1.4}
+.problem-list{list-style:none}
+.problem-list li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--ink2);line-height:1.7}
+.problem-list li:last-child{border-bottom:none}
+.problem-list li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--ink3);flex-shrink:0;margin-top:7px}
+.problem-arrow{text-align:center;margin-top:2rem;font-family:var(--serif);font-size:15px;color:var(--teal2);font-style:italic;letter-spacing:.04em}
+
+/* ─── FEATURES ─── */
+.features-section{background:var(--cream)}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.feature-card{padding:2rem 1.75rem;background:white;border:1px solid var(--border);border-radius:var(--r);position:relative;overflow:hidden;transition:.2s}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--teal2)}
+.feature-card:hover{border-color:var(--teal3);box-shadow:0 8px 32px rgba(26,92,88,.08)}
+.feature-num{font-family:var(--sans);font-size:48px;color:var(--teal2);font-weight:200;line-height:1;margin-bottom:.5rem;letter-spacing:-.02em}
+.feature-title{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:.5rem;letter-spacing:.04em}
+.feature-body{font-size:12px;color:var(--ink3);line-height:1.8}
+.feature-badge{display:inline-block;font-size:9px;letter-spacing:.15em;padding:2px 8px;border-radius:20px;margin-bottom:.75rem;font-weight:700}
+.fb-teal{background:var(--teal-pale);color:var(--teal2)}
+.fb-gold{background:var(--gold-pale);color:var(--gold)}
+
+/* ─── HOW IT WORKS ─── */
+.how-section{background:var(--ink);color:var(--cream)}
+.how-section .section-title{color:var(--cream)}
+.how-section .section-desc{color:rgba(250,247,242,.5)}
+.how-tabs{display:flex;gap:0;margin-top:2.5rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.how-tab{font-size:12px;letter-spacing:.1em;padding:10px 24px;border:none;background:transparent;color:rgba(250,247,242,.4);cursor:pointer;border-bottom:2px solid transparent;transition:.2s;font-family:var(--sans);font-weight:500}
+.how-tab.active{color:var(--teal3);border-bottom-color:var(--teal3)}
+.how-steps{margin-top:2rem;display:none}
+.how-steps.active{display:flex;gap:0;flex-wrap:wrap}
+.how-step{flex:1;min-width:160px;padding:1.5rem 1.25rem;position:relative}
+.how-step:not(:last-child)::after{content:'→';position:absolute;right:-12px;top:1.75rem;color:rgba(250,247,242,.2);font-size:16px}
+.step-num{font-family:var(--serif);font-size:11px;color:var(--teal3);letter-spacing:.2em;margin-bottom:.75rem;font-weight:300}
+.step-title{font-size:13px;font-weight:700;color:var(--cream);margin-bottom:.4rem}
+.step-body{font-size:11px;color:rgba(250,247,242,.45);line-height:1.7}
+
+/* ─── PRICE ─── */
+.price-section{background:var(--warm)}
+.price-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem;margin-top:3rem}
+.price-card{background:white;border:1px solid var(--border);border-radius:var(--r);padding:2rem 1.5rem;text-align:center;position:relative}
+.price-card.recommended{border-color:var(--teal2);border-top:3px solid var(--teal2)}
+.recommended-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--teal2);color:white;font-size:9px;letter-spacing:.15em;padding:3px 12px;border-radius:20px;font-weight:700}
+.price-plan{font-size:10px;letter-spacing:.2em;color:var(--ink3);margin-bottom:.75rem;font-weight:700}
+.price-amount{font-family:var(--sans);font-size:40px;font-weight:200;color:var(--ink);line-height:1;letter-spacing:-.02em}
+.price-amount span{font-size:14px;color:var(--ink3)}
+.price-period{font-size:10px;color:var(--ink3);margin-top:4px;letter-spacing:.1em}
+.price-features{list-style:none;margin:1.5rem 0;text-align:left}
+.price-features li{font-size:12px;color:var(--ink2);padding:5px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;line-height:1.5}
+.price-features li:last-child{border-bottom:none}
+.price-features li::before{content:'✓';color:var(--teal2);font-weight:700;flex-shrink:0}
+.price-features li.no::before{content:'—';color:var(--warm3)}
+.price-features li.no{color:var(--ink3)}
+.btn-price{display:block;width:100%;padding:10px;font-family:var(--sans);font-size:11px;letter-spacing:.12em;border-radius:var(--r);cursor:pointer;transition:.2s;font-weight:700;border:1px solid var(--border);background:transparent;color:var(--ink2)}
+.btn-price:hover{border-color:var(--teal2);color:var(--teal2)}
+.btn-price.primary{background:var(--teal2);color:white;border-color:var(--teal2)}
+.btn-price.primary:hover{background:var(--teal3)}
+
+/* ─── 差別化比較 ─── */
+.diff-section{background:var(--cream)}
+.diff-table{width:100%;border-collapse:collapse;margin-top:2.5rem;font-size:12px}
+.diff-table th{padding:10px 14px;font-size:10px;letter-spacing:.15em;font-weight:700;border-bottom:2px solid var(--border2);text-align:center}
+.diff-table th:first-child{text-align:left;color:var(--ink3)}
+.diff-table th.us{color:white;background:var(--teal2)}
+.diff-table td{padding:10px 14px;border-bottom:1px solid var(--border);text-align:center;line-height:1.5}
+.diff-table td:first-child{text-align:left;color:var(--ink2);font-weight:500}
+.diff-table td.us{background:var(--teal-pale);color:var(--teal2);font-weight:700}
+.diff-table tr:last-child td{border-bottom:none}
+.diff-table .check{color:var(--teal2);font-size:16px}
+.diff-table .cross{color:var(--red);font-size:14px;opacity:.6}
+.diff-table .triangle{color:var(--gold);font-size:14px}
+
+/* ─── CTA ─── */
+.cta-section{background:var(--teal)}
+.cta-inner{max-width:1000px;margin:0 auto;padding:5rem 2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.cta-text .section-title{color:var(--cream)}
+.cta-text .section-desc{color:rgba(250,247,242,.6)}
+.cta-cards{display:flex;flex-direction:column;gap:1rem}
+.cta-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:1.5rem;backdrop-filter:blur(4px)}
+.cta-card-title{font-size:13px;font-weight:700;color:var(--cream);margin-bottom:.4rem;display:flex;align-items:center;gap:8px}
+.cta-card-body{font-size:11px;color:rgba(250,247,242,.55);line-height:1.7;margin-bottom:1rem}
+.cta-card-btn{display:inline-block;font-family:var(--sans);font-size:11px;letter-spacing:.12em;padding:8px 18px;border-radius:var(--r);cursor:pointer;transition:.2s;font-weight:700;border:1px solid}
+.cta-card-btn.facility-btn{background:white;color:var(--teal);border-color:white}
+.cta-card-btn.facility-btn:hover{background:var(--teal-pale)}
+.cta-card-btn.family-btn{background:transparent;color:rgba(250,247,242,.85);border-color:rgba(255,255,255,.35)}
+.cta-card-btn.family-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.6)}
+
+/* ─── LINK TO APPS ─── */
+.apps-section{background:var(--warm);padding:4rem 2.5rem}
+.apps-inner{max-width:1000px;margin:0 auto}
+.apps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem}
+.app-link{background:white;border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;text-decoration:none;color:inherit;transition:.2s;display:block;cursor:pointer}
+.app-link:hover{border-color:var(--teal3);box-shadow:0 4px 20px rgba(26,92,88,.08);transform:translateY(-2px)}
+.app-link-icon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:.875rem;font-size:18px}
+.app-link-title{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:.25rem;letter-spacing:.04em}
+.app-link-sub{font-size:11px;color:var(--ink3);line-height:1.6}
+.app-link-arrow{font-size:11px;color:var(--teal2);margin-top:.75rem;letter-spacing:.1em;font-family:var(--mono)}
+
+/* ─── FOOTER ─── */
+footer{background:var(--ink);padding:3rem 2.5rem;color:rgba(250,247,242,.35)}
+.footer-inner{max-width:1000px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-logo{font-family:var(--serif);font-size:16px;color:rgba(250,247,242,.5);letter-spacing:.14em;font-style:italic}
+.footer-links{display:flex;gap:20px}
+.footer-link{font-size:10px;letter-spacing:.1em;color:rgba(250,247,242,.3);cursor:pointer;transition:.15s}
+.footer-link:hover{color:var(--teal3)}
+.footer-copy{font-size:10px;letter-spacing:.08em;width:100%;text-align:center;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.06);margin-top:.5rem}
+
+/* ─── MODAL ─── */
+.modal-overlay{position:fixed;inset:0;background:rgba(30,26,20,.75);z-index:200;display:none;align-items:center;justify-content:center;padding:1.5rem}
+.modal-overlay.open{display:flex}
+.modal{background:var(--cream);border-radius:var(--r);padding:2.5rem;max-width:520px;width:100%;position:relative;max-height:90vh;overflow-y:auto}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:20px;color:var(--ink3);cursor:pointer;font-family:var(--mono);padding:4px 8px;border-radius:var(--r)}
+.modal-close:hover{color:var(--ink);background:var(--warm)}
+.modal-title{font-family:var(--serif);font-size:22px;font-weight:600;margin-bottom:.25rem;letter-spacing:.04em}
+.modal-sub{font-size:11px;color:var(--ink3);margin-bottom:1.5rem;letter-spacing:.06em}
+.form-field{margin-bottom:1rem}
+.form-field label{display:block;font-size:11px;color:var(--ink3);margin-bottom:4px;letter-spacing:.06em;font-weight:500}
+.form-field input,.form-field select,.form-field textarea{width:100%;padding:9px 12px;font-size:13px;font-family:var(--sans);border:1px solid var(--border2);border-radius:var(--r);background:white;color:var(--ink);transition:.15s}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:none;border-color:var(--teal2);box-shadow:0 0 0 3px rgba(26,92,88,.08)}
+.form-field textarea{resize:vertical;min-height:80px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.btn-submit{display:block;width:100%;padding:12px;font-family:var(--sans);font-size:12px;letter-spacing:.14em;font-weight:700;background:var(--teal2);color:white;border:none;border-radius:var(--r);cursor:pointer;transition:.2s;margin-top:1.25rem}
+.btn-submit:hover{background:var(--teal3)}
+.form-note{font-size:10px;color:var(--ink3);text-align:center;margin-top:.75rem;line-height:1.7}
+
+/* ─── D3 日本地図SVG ─── */
+.kl-jpsvg{width:100%;display:block;}
+
+@media(max-width:720px){
+  .problem-grid,.features-grid,.price-grid,.apps-grid,.cta-inner{grid-template-columns:1fr}
+  .hero-stats{gap:1.5rem;flex-wrap:wrap}
+  .how-steps{flex-direction:column}
+  .how-step::after{display:none}
+  .diff-table{font-size:11px}
+  header{padding:0 1rem}
+  .section{padding:3.5rem 1.25rem}
+}
+@media(max-width:480px){
+  header{height:auto;min-height:56px;flex-wrap:wrap;padding:.5rem 1rem;gap:.4rem}
+  .logo-name{font-size:16px}
+  .logo-tag{font-size:8px}
+  .hdr-btn{font-size:10px;padding:5px 10px}
+  .hdr-btn.ghost:first-child{display:none}
+  .mode-tab{font-size:11px;padding:9px 14px;letter-spacing:.04em}
+  .hero-catch em,.hero-catch strong,.hero-catch{font-size:clamp(20px,6vw,28px)!important}
+  .hero-stats .stat-num,.hero-stats>div>div:first-child{font-size:24px!important}
+  .hero-stats{gap:1rem}
+  .section-inner{padding:0}
+  .section-title{font-size:clamp(20px,5vw,28px)}
+  .pref-grid{gap:.35rem}
+  .fam-pref-btn,.pref-btn{font-size:11px;padding:5px 10px}
+  .area-search-bar{flex-direction:column}
+  .btn-area-search,.btn-fam-search{width:100%;text-align:center;justify-content:center}
+  .fam-area-display,.area-selected-display{min-width:unset;width:100%}
+  #facility-cards{grid-template-columns:1fr!important}
+  .sk-modal{padding:1.25rem}
+  .price-card{padding:1.5rem 1.25rem}
+  .price-amount{font-size:32px}
+  .diff-table{font-size:10px}
+  .diff-table th,.diff-table td{padding:5px 6px}
+  .cta-inner{padding:2.5rem 1.25rem}
+  .cta-card{padding:1.25rem}
+  .feature-card{padding:1.5rem 1.25rem}
+  .how-step{padding:1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo" onclick="document.body.scrollTop=0;document.documentElement.scrollTop=0;" style="cursor:pointer">
+    <div class="logo-mark">
+      <svg viewBox="0 0 18 18" fill="none">
+        <path d="M9 2C5.13 2 2 5.13 2 9s3.13 7 7 7 7-3.13 7-7-3.13-7-7-7zm0 3c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 9.6c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" fill="#3a9e96"/>
+      </svg>
+    </div>
+    <div>
+      <span class="logo-name">KAIGO LINK</span>
+      <span class="logo-tag">地域密着・介護施設マッチング</span>
+    </div>
+  </div>
+  <div class="hdr-nav">
+    <button class="hdr-btn ghost" onclick="window.location.href='life_compass.html'" style="display:inline-flex;align-items:center;gap:5px">⌂ ホーム</button>
+    <button class="hdr-btn ghost" onclick="jumpTo('facility')">🏥 施設運営者の方</button>
+    <button class="hdr-btn cta" onclick="jumpTo('family')">👨‍👩‍👧 施設を探す方</button>
+  </div>
+</header>
+
+<!-- モード切替タブバー -->
+<div class="mode-bar">
+  <button class="mode-tab active" id="tab-facility" onclick="jumpTo('facility')">🏥 介護施設運営者の方へ</button>
+  <button class="mode-tab" id="tab-family" onclick="jumpTo('family')">👨‍👩‍👧 施設を探しているご家族の方へ</button>
+</div>
+
+<!-- HERO：2分割入口 -->
+<div class="hero" style="min-height:auto;padding:0">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div style="position:relative;z-index:1;width:100%;max-width:1000px;margin:0 auto;padding:4rem 2.5rem 3rem">
+
+    <!-- ブランドタグライン -->
+    <div class="hero-eyebrow" style="margin-bottom:1.5rem">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">KAIGO LINK — LOCAL CARE MATCHING PLATFORM</span>
+    </div>
+    <p style="font-family:var(--serif);font-size:clamp(22px,3.5vw,38px);color:white;font-weight:300;letter-spacing:.06em;line-height:1.3;margin-bottom:.5rem">
+      高い紹介料は、<em style="color:var(--teal3);font-style:italic">もう不要です。</em>
+    </p>
+    <p style="font-size:12px;color:rgba(250,247,242,.45);letter-spacing:.1em;margin-bottom:2.5rem;font-weight:300">親の施設探しを、安心・透明につなぎます。</p>
+
+    <!-- 2分割カード -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem">
+
+      <!-- 施設側 -->
+      <div style="background:rgba(26,92,88,.25);border:1px solid rgba(58,158,150,.35);border-radius:var(--r);padding:2rem 2rem 1.75rem;backdrop-filter:blur(8px);transition:.25s;cursor:pointer"
+        onclick="jumpTo('facility')"
+        onmouseover="this.style.background='rgba(26,92,88,.4)';this.style.borderColor='rgba(58,158,150,.7)'"
+        onmouseout="this.style.background='rgba(26,92,88,.25)';this.style.borderColor='rgba(58,158,150,.35)'">
+        <div style="font-size:10px;letter-spacing:.3em;color:var(--teal3);font-weight:700;margin-bottom:1rem">FOR FACILITIES</div>
+        <div style="font-size:28px;margin-bottom:.875rem;line-height:1">🏥</div>
+        <div style="font-family:var(--serif);font-size:clamp(18px,2.5vw,26px);color:white;font-weight:600;letter-spacing:.04em;line-height:1.3;margin-bottom:.75rem">介護施設・<br>運営者の方へ</div>
+        <p style="font-size:12px;color:rgba(250,247,242,.55);line-height:1.8;margin-bottom:1.5rem;font-weight:300">月額定額で掲載・成約手数料ゼロ。施設情報は自分でリアルタイム更新。高額紹介料から解放されます。</p>
+        <div style="display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.5rem">
+          <div style="font-size:11px;color:rgba(250,247,242,.5);display:flex;align-items:center;gap:6px"><span style="color:var(--teal3);font-weight:700">✓</span> 成約手数料ゼロ</div>
+          <div style="font-size:11px;color:rgba(250,247,242,.5);display:flex;align-items:center;gap:6px"><span style="color:var(--teal3);font-weight:700">✓</span> 月額3,000円〜</div>
+          <div style="font-size:11px;color:rgba(250,247,242,.5);display:flex;align-items:center;gap:6px"><span style="color:var(--teal3);font-weight:700">✓</span> 初月無料・72時間で掲載開始</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.625rem">
+          <button class="hero-btn primary" style="width:100%;justify-content:center" onclick="event.stopPropagation();jumpTo('facility')">
+            施設登録はこちら（無料）→
+          </button>
+          <button onclick="event.stopPropagation();jumpTo('facility')" style="background:none;border:none;color:rgba(250,247,242,.45);font-size:11px;letter-spacing:.1em;cursor:pointer;padding:4px 0;font-family:var(--sans)">
+            詳しくはこちら ↓
+          </button>
+        </div>
+      </div>
+
+      <!-- 家族側 -->
+      <div style="background:rgba(184,144,58,.15);border:1px solid rgba(212,170,88,.3);border-radius:var(--r);padding:2rem 2rem 1.75rem;backdrop-filter:blur(8px);transition:.25s;cursor:pointer"
+        onclick="jumpTo('family')"
+        onmouseover="this.style.background='rgba(184,144,58,.28)';this.style.borderColor='rgba(212,170,88,.6)'"
+        onmouseout="this.style.background='rgba(184,144,58,.15)';this.style.borderColor='rgba(212,170,88,.3)'">
+        <div style="font-size:10px;letter-spacing:.3em;color:var(--gold2);font-weight:700;margin-bottom:1rem">FOR FAMILIES</div>
+        <div style="font-size:28px;margin-bottom:.875rem;line-height:1">👨‍👩‍👧</div>
+        <div style="font-family:var(--serif);font-size:clamp(18px,2.5vw,26px);color:white;font-weight:600;letter-spacing:.04em;line-height:1.3;margin-bottom:.75rem">施設を探している<br>ご家族の方へ</div>
+        <p style="font-size:12px;color:rgba(250,247,242,.55);line-height:1.8;margin-bottom:1.5rem;font-weight:300">しつこい営業電話なし・個人情報は見学確定まで非開示。地域の施設を安心・公平に比較できます。</p>
+        <div style="display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.5rem">
+          <div style="font-size:11px;color:rgba(250,247,242,.5);display:flex;align-items:center;gap:6px"><span style="color:var(--gold2);font-weight:700">✓</span> 利用は完全無料</div>
+          <div style="font-size:11px;color:rgba(250,247,242,.5);display:flex;align-items:center;gap:6px"><span style="color:var(--gold2);font-weight:700">✓</span> 営業電話・個人情報開示なし</div>
+          <div style="font-size:11px;color:rgba(250,247,242,.5);display:flex;align-items:center;gap:6px"><span style="color:var(--gold2);font-weight:700">✓</span> 47都道府県のエリアから検索</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.625rem">
+          <button class="hero-btn" style="width:100%;justify-content:center;background:rgba(212,170,88,.25);color:var(--gold2);border:1px solid rgba(212,170,88,.5)"
+            onmouseover="this.style.background='rgba(212,170,88,.4)'"
+            onmouseout="this.style.background='rgba(212,170,88,.25)'"
+            onclick="event.stopPropagation();jumpTo('family')">
+            エリアから施設を探す →
+          </button>
+          <button onclick="event.stopPropagation();jumpTo('family')" style="background:none;border:none;color:rgba(250,247,242,.45);font-size:11px;letter-spacing:.1em;cursor:pointer;padding:4px 0;font-family:var(--sans)">
+            詳しくはこちら ↓
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 下部の数字 -->
+    <div class="hero-stats" style="border-top:1px solid rgba(255,255,255,.07);margin-top:2.5rem;padding-top:2rem">
+      <div class="stat">
+        <div style="font-family:var(--sans);font-size:36px;color:var(--teal3);line-height:1;letter-spacing:-.01em;font-weight:300">¥<span style="font-size:44px;font-weight:200">0</span></div>
+        <div style="font-size:11px;color:rgba(250,247,242,.4);letter-spacing:.1em;margin-top:8px;font-weight:300">施設登録費用<br>（初月）</div>
+      </div>
+      <div class="stat">
+        <div style="font-family:var(--sans);font-size:44px;color:var(--teal3);line-height:1;letter-spacing:-.02em;font-weight:200">定額</div>
+        <div style="font-size:11px;color:rgba(250,247,242,.4);letter-spacing:.1em;margin-top:8px;font-weight:300">月額固定<br>手数料なし</div>
+      </div>
+      <div class="stat">
+        <div style="font-family:var(--sans);font-size:44px;color:var(--teal3);line-height:1;letter-spacing:-.02em;font-weight:200">72<span style="font-size:28px;font-weight:300;margin-left:1px">h</span></div>
+        <div style="font-size:11px;color:rgba(250,247,242,.4);letter-spacing:.1em;margin-top:8px;font-weight:300">掲載開始<br>まで</div>
+      </div>
+      <div class="stat">
+        <div style="font-family:var(--sans);font-size:44px;color:var(--teal3);line-height:1;letter-spacing:-.02em;font-weight:200">47</div>
+        <div style="font-size:11px;color:rgba(250,247,242,.4);letter-spacing:.1em;margin-top:8px;font-weight:300">都道府県<br>対応</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ 施設運営者パネル ══════ -->
+<div class="mode-panel active" id="panel-facility">
+<div id="scroll-facility-top" style="height:0;overflow:hidden"></div>
+
+<!-- 施設運営者向け：エリアから施設を登録 -->
+<div class="section" style="background:var(--cream);padding-top:4rem;padding-bottom:4rem">
+  <div class="section-inner">
+    <div class="section-eyebrow">REGISTER BY AREA</div>
+    <h2 class="section-title">エリアから<em>施設を登録する</em></h2>
+    <p class="section-desc" style="margin-bottom:1.5rem">都道府県をクリックして選択し、登録フォームへお進みください。初月無料・72時間以内に掲載開始。</p>
+
+    <style>
+    .kl-map-wrap{width:100%;background:var(--warm);border-radius:var(--r);overflow:hidden;position:relative;margin-bottom:1rem;padding-top:60px}
+    .kl-tooltip{position:absolute;background:var(--ink);color:var(--cream);border-radius:var(--r);padding:5px 12px;font-size:11px;pointer-events:none;display:none;white-space:nowrap;z-index:20;font-family:var(--sans)}
+    .kl-pref-panel{border:1px solid var(--border2);border-radius:var(--r);padding:1rem 1.25rem;margin-bottom:1rem;background:white}
+    .kl-panel-head{font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:.75rem;display:flex;align-items:center;justify-content:space-between;letter-spacing:.06em}
+    .kl-pref-list{display:flex;flex-wrap:wrap;gap:6px;max-height:130px;overflow-y:auto}
+    .kl-pref-list::-webkit-scrollbar{width:4px}
+    .kl-pref-list::-webkit-scrollbar-thumb{background:var(--teal3);border-radius:3px}
+    .kl-pb{font-family:var(--sans);font-size:12px;padding:5px 13px;border-radius:20px;border:1px solid var(--border2);background:var(--cream);color:var(--ink2);cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:4px}
+    .kl-pb:hover,.kl-pb.kl-sel{background:var(--teal2);color:white;border-color:var(--teal2)}
+    .kl-pb.kl-sel-fam:hover,.kl-pb.kl-sel-fam{background:var(--gold);color:white;border-color:var(--gold)}
+    .kl-cnt{background:var(--teal2);color:white;font-size:9px;padding:1px 5px;border-radius:8px;font-family:var(--mono)}
+    .kl-pb.kl-sel .kl-cnt,.kl-pb:hover .kl-cnt{background:white;color:var(--teal2)}
+    .kl-pb.kl-sel-fam .kl-cnt,.kl-pb.kl-sel-fam:hover .kl-cnt{background:white;color:var(--gold)}
+    .kl-selbar{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;padding:10px 14px;background:var(--teal-pale);border:1px solid var(--teal2);border-radius:var(--r);margin-bottom:1rem;font-size:13px}
+    .kl-selbar.fam{background:var(--gold-pale);border-color:var(--gold)}
+    .kl-selname{font-weight:700;color:var(--ink)}
+    .kl-bclear{font-size:11px;padding:4px 12px;border-radius:20px;border:1px solid var(--border2);background:transparent;color:var(--ink3);cursor:pointer;font-family:var(--sans)}
+    .kl-bgo{font-size:12px;padding:8px 20px;border-radius:var(--r);border:none;background:var(--teal2);color:white;cursor:pointer;font-family:var(--sans);font-weight:700;margin-left:auto;letter-spacing:.08em}
+    .kl-bgo.fam{background:var(--gold)}
+    .kl-legend{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:1rem;font-size:11px;color:var(--ink3)}
+    .kl-ld{width:12px;height:12px;border-radius:2px;display:inline-block;vertical-align:middle;margin-right:3px}
+    .kl-close{font-size:11px;padding:3px 10px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--ink3);cursor:pointer;font-family:var(--sans)}
+    </style>
+
+    <!-- 凡例 -->
+    <div class="kl-legend">
+      <span><span class="kl-ld" style="background:#5DCAA5"></span>北海道・東北</span>
+      <span><span class="kl-ld" style="background:#378ADD"></span>関東</span>
+      <span><span class="kl-ld" style="background:#97C459"></span>中部</span>
+      <span><span class="kl-ld" style="background:#EF9F27"></span>近畿</span>
+      <span><span class="kl-ld" style="background:#F0997B"></span>中国・四国</span>
+      <span><span class="kl-ld" style="background:#AFA9EC"></span>九州・沖縄</span>
+    </div>
+
+    <!-- 地図（施設側） -->
+    <div class="kl-map-wrap" id="fac-map-wrap" style="margin:0 auto">
+      <svg id="fac-svg" class="kl-jpsvg"></svg>
+      <div class="kl-tooltip" id="fac-tip"></div>
+    </div>
+
+    <!-- 都道府県パネル（施設側） -->
+    <div class="kl-pref-panel" id="fac-pref-panel" style="display:none">
+      <div class="kl-panel-head">
+        <span id="fac-panel-title"></span>
+        <button class="kl-close" onclick="klCloseFacPanel()">✕ 閉じる</button>
+      </div>
+      <div class="kl-pref-list" id="fac-pref-list"></div>
+    </div>
+
+    <!-- 選択バー（施設側） -->
+    <div class="kl-selbar" id="fac-selbar" style="display:none">
+      <span style="font-size:11px;color:var(--ink3)">選択中：</span>
+      <span class="kl-selname" id="fac-selname"></span>
+      <button class="kl-bclear" onclick="klClearFac()">クリア</button>
+      <button class="kl-bgo" onclick="registerByArea()">このエリアで施設登録する →</button>
+    </div>
+
+    <!-- 旧UIとの互換用（非表示） -->
+    <div style="display:none">
+      <div id="fac-area-display"></div>
+      <button id="btn-fac-clear"></button>
+    </div>
+  </div>
+</div>
+
+<!-- 施設側：既存サービスの問題 -->
+<div class="problem-section section">
+  <div class="section-inner">
+    <div class="section-eyebrow">THE PROBLEM — FOR FACILITIES</div>
+    <h2 class="section-title">大手紹介サイトが<em>施設経営を圧迫している</em></h2>
+    <div style="max-width:700px;margin:0 auto">
+      <div class="problem-side facility" style="margin-bottom:1.25rem">
+        <div class="problem-label facility">🏥 施設運営者の声</div>
+        <div class="problem-title">手数料が高すぎて<br>経営を圧迫している</div>
+        <ul class="problem-list">
+          <li>1人入居成約で<strong>20万〜150万円</strong>の手数料を請求される</li>
+          <li>手数料の多寡で掲載順位が変わり、公平な競争ができない</li>
+          <li>情報更新が自分でできず、古い情報のまま掲載され続ける</li>
+          <li>資料請求・見学予約のたびに個人情報が開示され家族からクレームが来る</li>
+          <li>年間数十万〜数百万円の手数料負担が収益を直撃している</li>
+        </ul>
+      </div>
+      <!-- 乗り換えメリット強調ボックス -->
+      <div style="background:var(--teal-pale);border:2px solid var(--teal2);border-radius:var(--r);padding:1.5rem;margin-top:1rem">
+        <div style="font-size:11px;letter-spacing:.2em;color:var(--teal2);font-weight:700;margin-bottom:.75rem">💡 KAIGO LINKに乗り換えると</div>
+        <div style="font-size:13px;color:var(--ink2);line-height:1.9">
+          仮に年間5人の入居成約があった場合、大手サイトの手数料は<strong style="color:var(--red)">年間80万〜900万円</strong>に上ります。<br>
+          KAIGO LINKなら月額3,000円〜（年間3.6万円〜）の定額のみ。<br>
+          <strong style="color:var(--teal2)">その差額がそのまま施設の利益になります。</strong>大手への手数料をやめるだけで、収益構造が根本から変わります。
+        </div>
+      </div>
+    </div>
+    <div class="problem-arrow">KAIGO LINK が、この問題を解決します ↓</div>
+  </div>
+</div>
+
+<!-- 施設側：KAIGO LINKの特徴 -->
+<div class="features-section section">
+  <div class="section-inner">
+    <div class="section-eyebrow">WHY KAIGO LINK — FOR FACILITIES</div>
+    <h2 class="section-title">施設運営者が<em>選ぶ理由</em></h2>
+    <div class="features-grid">
+      <div class="feature-card"><span class="feature-badge fb-teal">コスト削減</span><div class="feature-num">01</div><div class="feature-title">成約手数料ゼロ・月額定額</div><div class="feature-body">1人入居成約のたびに20〜150万円の手数料を取られる仕組みを廃止。月額定額のみで何件成約しても追加費用ゼロ。</div></div>
+      <div class="feature-card"><span class="feature-badge fb-teal">情報管理</span><div class="feature-num">02</div><div class="feature-title">施設自身がリアルタイム更新</div><div class="feature-body">空室状況・料金・写真を施設スタッフが自由に更新。古い情報によるトラブルや機会損失をなくします。</div></div>
+      <div class="feature-card"><span class="feature-badge fb-teal">公平な表示</span><div class="feature-num">03</div><div class="feature-title">手数料で順位は変わらない</div><div class="feature-body">掲載順位は手数料額ではなく条件一致度で決定。資金力に関係なく、良い施設が正しく評価される仕組みです。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 施設側：ご利用の流れ -->
+<div class="how-section section">
+  <div class="section-inner">
+    <div class="section-eyebrow" style="color:var(--teal3)">HOW IT WORKS — FOR FACILITIES</div>
+    <h2 class="section-title">施設登録の<em>流れ</em></h2>
+    <div class="how-steps active" style="display:flex">
+      <div class="how-step"><div class="step-num">STEP 01</div><div class="step-title">エリアを選んで無料登録</div><div class="step-body">上のエリアマップから都道府県を選択し、登録フォームへ。施設名・所在地・基本情報を入力するだけ。</div></div>
+      <div class="how-step"><div class="step-num">STEP 02</div><div class="step-title">審査・掲載開始</div><div class="step-body">申込後72時間以内に審査完了。初月無料で掲載スタート。プランはあとから変更可能。</div></div>
+      <div class="how-step"><div class="step-num">STEP 03</div><div class="step-title">施設情報を入力・更新</div><div class="step-body">空室・料金・写真・サービス内容を自由に登録。いつでも自分でリアルタイム更新できます。</div></div>
+      <div class="how-step"><div class="step-num">STEP 04</div><div class="step-title">見学希望を受け取る</div><div class="step-body">家族からの見学希望通知がメールで届く。個別に日程調整して対応。追加手数料は一切発生しない。</div></div>
+      <div class="how-step"><div class="step-num">STEP 05</div><div class="step-title">成約・口コミ蓄積</div><div class="step-body">直接やりとりで成約。入居後の評価・口コミが蓄積され、施設の信頼度と集客力が向上します。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 施設側：料金プラン -->
+<div class="price-section section">
+  <div class="section-inner">
+    <div class="section-eyebrow">PRICING — FOR FACILITIES</div>
+    <h2 class="section-title">シンプルで<em>透明な料金</em></h2>
+    <p class="section-desc">成約のたびに高額手数料を取られる仕組みを廃止。施設の規模にあわせた月額定額プランのみ。成約手数料は永久にゼロです。</p>
+    <div class="price-grid">
+
+      <!-- スタータープラン -->
+      <div class="price-card">
+        <div class="price-plan">スタータープラン</div>
+        <div class="price-amount">¥3,000<span>/月</span></div>
+        <div class="price-period">施設1拠点・小規模向け ／ 最低契約3ヶ月</div>
+        <ul class="price-features">
+          <li>施設情報掲載（写真5枚）</li>
+          <li>空室情報リアルタイム更新</li>
+          <li>見学申込受付（月5件まで）</li>
+          <li>基本検索への表示</li>
+          <li class="no">口コミ返信機能</li>
+          <li class="no">優先表示オプション</li>
+        </ul>
+        <div style="font-size:11px;color:var(--ink3);margin-bottom:.75rem;padding:6px 8px;background:var(--warm);border-radius:var(--r)">※ 最低契約期間3ヶ月。月払いのみ。</div>
+        <button class="btn-price" onclick="openKaigoStripe('starter','スタータープラン','3000')">まず無料で試す（初月無料）</button>
+      </div>
+
+      <!-- スタンダードプラン -->
+      <div class="price-card recommended">
+        <div class="recommended-badge">おすすめ</div>
+        <div class="price-plan">スタンダードプラン</div>
+        <div class="price-amount">¥7,000<span>/月</span></div>
+        <div class="price-period">施設1拠点・標準向け</div>
+        <ul class="price-features">
+          <li>施設情報掲載（写真20枚）</li>
+          <li>空室情報リアルタイム更新</li>
+          <li>見学申込受付（無制限）</li>
+          <li>全検索への表示</li>
+          <li>口コミ返信機能</li>
+          <li class="no">優先表示オプション</li>
+        </ul>
+        <div style="font-size:11px;background:var(--gold-pale);border:1px solid var(--gold);border-radius:var(--r);padding:8px 10px;margin-bottom:.75rem;line-height:1.7;color:var(--ink2)">
+          🎁 <strong>年払いキャンペーン</strong><br>
+          <span style="color:var(--red)">今なら2ヶ月限定20%オフ</span>（初回年払い時）<br>
+          以降の年払いは<span style="color:var(--teal2)">15%オフ</span>が永続適用
+        </div>
+        <button class="btn-price primary" onclick="openKaigoStripe('standard','スタンダードプラン（年払い）','71400')">このプランで登録する</button>
+      </div>
+
+      <!-- プレミアムプラン -->
+      <div class="price-card">
+        <div class="price-plan">プレミアムプラン</div>
+        <div class="price-amount">¥12,000<span>/月</span></div>
+        <div class="price-period">複数拠点・法人向け</div>
+        <ul class="price-features">
+          <li>施設情報掲載（写真無制限）</li>
+          <li>空室情報リアルタイム更新</li>
+          <li>見学申込受付（無制限）</li>
+          <li>全検索への表示</li>
+          <li>口コミ返信機能</li>
+          <li>エリア内優先表示</li>
+        </ul>
+        <div style="font-size:11px;background:var(--teal-pale);border:1px solid var(--teal2);border-radius:var(--r);padding:8px 10px;margin-bottom:.75rem;line-height:1.7;color:var(--ink2)">
+          🎁 <strong>年払いで20%オフ</strong>（¥9,600/月相当）<br>
+          複数拠点は別途ご相談ください
+        </div>
+        <button class="btn-price" onclick="openKaigoStripe('premium','プレミアムプラン（年払い）','115200')">詳細を問い合わせる</button>
+      </div>
+    </div>
+
+    <!-- 手数料比較バナー -->
+    <div style="margin-top:2rem;background:var(--ink);border-radius:var(--r);padding:1.5rem 2rem;color:white">
+      <div style="font-size:10px;letter-spacing:.25em;color:var(--teal3);margin-bottom:.75rem">COST COMPARISON</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;text-align:center">
+        <div>
+          <div style="font-size:10px;color:rgba(255,255,255,.45);margin-bottom:.25rem">大手紹介サイトA（成約手数料）</div>
+          <div style="font-size:28px;font-family:var(--sans);font-weight:200;letter-spacing:-.02em;color:var(--red)">20〜150万円/人</div>
+          <div style="font-size:10px;color:rgba(255,255,255,.3);margin-top:2px">年10人成約で最大1,500万円</div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;font-size:28px;color:rgba(255,255,255,.2)">→</div>
+        <div>
+          <div style="font-size:10px;color:rgba(255,255,255,.45);margin-bottom:.25rem">KAIGO LINK（月額定額）</div>
+          <div style="font-size:28px;font-family:var(--sans);font-weight:200;letter-spacing:-.02em;color:var(--teal3)">3,000〜12,000円/月</div>
+          <div style="font-size:10px;color:rgba(255,255,255,.3);margin-top:2px">成約何件でも追加費用なし</div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:1rem;font-size:12px;color:var(--teal3);font-weight:700">乗り換えた分だけ、そのまま施設の利益になります。</div>
+    </div>
+
+    <!-- 差別化比較表 -->
+    <div style="margin-top:2rem">
+      <div style="font-size:10px;letter-spacing:.25em;color:var(--teal2);margin-bottom:1rem;font-weight:700">COMPARISON WITH MAJOR SERVICES</div>
+      <div style="overflow-x:auto">
+        <table class="diff-table">
+          <thead>
+            <tr>
+              <th>比較項目</th>
+              <th class="us">KAIGO LINK</th>
+              <th>大手紹介サイトA</th>
+              <th>大手紹介サイトB</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>施設登録費用</td><td class="us">月額3,000円〜</td><td>無料（成約手数料あり）</td><td>無料（成約手数料あり）</td></tr>
+            <tr><td>成約手数料（1人あたり）</td><td class="us"><span class="check">✓</span> 永久ゼロ</td><td><span class="cross">✗</span> 20〜150万円</td><td><span class="cross">✗</span> 数十万〜100万円超</td></tr>
+            <tr><td>年10人成約時の年間費用</td><td class="us"><span class="check">✓</span> 年3.6〜14.4万円</td><td><span class="cross">✗</span> 200〜1,500万円</td><td><span class="cross">✗</span> 数百〜数千万円</td></tr>
+            <tr><td>掲載順位の公平性</td><td class="us"><span class="check">✓</span> 条件一致度で決定</td><td><span class="cross">✗</span> 手数料額が影響</td><td><span class="cross">✗</span> 広告費が影響</td></tr>
+            <tr><td>施設が自分で情報更新</td><td class="us"><span class="check">✓</span> リアルタイム更新</td><td><span class="triangle">△</span> 制限あり</td><td><span class="triangle">△</span> 制限あり</td></tr>
+            <tr><td>個人情報の開示タイミング</td><td class="us"><span class="check">✓</span> 見学確定まで非開示</td><td><span class="cross">✗</span> 問い合わせ時に開示</td><td><span class="cross">✗</span> 問い合わせ時に開示</td></tr>
+            <tr><td>地域密着・エリア特化</td><td class="us"><span class="check">✓</span> 地域から深掘り</td><td><span class="triangle">△</span> 全国横並び</td><td><span class="triangle">△</span> 全国横並び</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:1.25rem;font-size:11px;color:var(--ink3)">※ いずれのプランも成約手数料・入居紹介料は一切発生しません。初月無料でお試しいただけます。</div>
+  </div>
+</div>
+
+<!-- 施設側CTA -->
+<div class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-text">
+      <div class="section-eyebrow" style="color:rgba(250,247,242,.5);letter-spacing:.25em">GET STARTED</div>
+      <h2 class="section-title">高額手数料から、<em>今すぐ解放。</em></h2>
+      <p class="section-desc">初月無料・登録10分・72時間で掲載開始。まずはスタータープランで始めて、実感してください。</p>
+    </div>
+    <div class="cta-cards">
+      <div class="cta-card">
+        <div class="cta-card-title">🏥 施設登録を始める（初月無料）</div>
+        <div class="cta-card-body">エリアを選んで登録フォームへ。審査完了後72時間以内に掲載開始します。</div>
+        <button class="cta-card-btn facility-btn" onclick="openModal('facility')">無料で施設登録する →</button>
+      </div>
+      <div class="cta-card">
+        <div class="cta-card-title">📞 まず話を聞きたい方へ</div>
+        <div class="cta-card-body">料金・掲載内容・乗り換えのご相談はお気軽にどうぞ。しつこい営業は行いません。</div>
+        <button class="cta-card-btn family-btn" onclick="openModal('facility')">無料で相談する →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /panel-facility -->
+
+<!-- ══════ 家族・施設探しパネル ══════ -->
+<div class="mode-panel" id="panel-family">
+<div id="scroll-family-top" style="height:0;overflow:hidden"></div>
+
+<!-- 47都道府県エリア選択（家族向け） -->
+<div class="section" style="background:var(--cream);padding-top:4rem;padding-bottom:4rem">
+  <div class="section-inner">
+    <div class="section-eyebrow">FIND BY AREA</div>
+    <h2 class="section-title">エリアから<em>施設を探す</em></h2>
+    <p class="section-desc" style="margin-bottom:1.5rem">親御さんがお住まいの都道府県をクリックしてください。<span style="font-size:11px;color:var(--teal2);margin-left:.5rem">数字は現在の登録施設数です。</span></p>
+
+    <!-- 凡例（家族側） -->
+    <div class="kl-legend">
+      <span><span class="kl-ld" style="background:#5DCAA5"></span>北海道・東北</span>
+      <span><span class="kl-ld" style="background:#378ADD"></span>関東</span>
+      <span><span class="kl-ld" style="background:#97C459"></span>中部</span>
+      <span><span class="kl-ld" style="background:#EF9F27"></span>近畿</span>
+      <span><span class="kl-ld" style="background:#F0997B"></span>中国・四国</span>
+      <span><span class="kl-ld" style="background:#AFA9EC"></span>九州・沖縄</span>
+    </div>
+
+    <!-- 地図（家族側） -->
+    <div class="kl-map-wrap" id="fam-map-wrap" style="margin:0 auto">
+      <svg id="fam-svg" class="kl-jpsvg"></svg>
+      <div class="kl-tooltip" id="fam-tip"></div>
+    </div>
+
+    <!-- 都道府県パネル（家族側） -->
+    <div class="kl-pref-panel" id="fam-pref-panel" style="display:none">
+      <div class="kl-panel-head">
+        <span id="fam-panel-title"></span>
+        <button class="kl-close" onclick="klCloseFamPanel()">✕ 閉じる</button>
+      </div>
+      <div class="kl-pref-list" id="fam-pref-list"></div>
+    </div>
+
+    <!-- 選択バー（家族側） -->
+    <div class="kl-selbar fam" id="fam-selbar" style="display:none">
+      <span style="font-size:11px;color:var(--ink3)">選択中：</span>
+      <span class="kl-selname" id="fam-selname"></span>
+      <button class="kl-bclear" onclick="klClearFam()">クリア</button>
+      <button class="kl-bgo fam" onclick="searchByFamArea()">この地域で施設を探す →</button>
+    </div>
+
+    <div style="font-size:11px;color:var(--ink3);margin-top:.5rem">※ 現在準備中のエリアがあります。見つからない場合は下のフォームよりご相談ください。</div>
+
+    <!-- 旧UIとの互換用（非表示） -->
+    <div style="display:none">
+      <div id="fam-area-display"></div>
+      <button id="btn-fam-clear"></button>
+    </div>
+
+    <!-- 施設一覧表示エリア -->
+    <div id="facility-results" style="display:none;margin-top:2rem">
+      <div id="scroll-results-top" style="height:0;overflow:hidden"></div>
+      <div style="font-size:11px;letter-spacing:.2em;color:var(--teal2);font-weight:700;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)" id="results-heading"></div>
+      <div id="facility-cards" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem"></div>
+      <div id="no-results" style="display:none;padding:1.5rem;background:var(--warm);border-radius:var(--r);text-align:center;font-size:13px;color:var(--ink3)">
+        このエリアの施設は現在準備中です。下のフォームよりご相談ください。
+      </div>
+    </div>
+
+    <style>
+    .fac-card{background:white;border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;transition:.2s;position:relative;overflow:hidden}
+    .fac-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--teal2)}
+    .fac-card:hover{border-color:var(--teal3);box-shadow:0 4px 16px rgba(26,92,88,.1)}
+    .fac-card-name{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--ink);margin-bottom:.25rem;letter-spacing:.04em}
+    .fac-card-area{font-size:11px;color:var(--ink3);margin-bottom:.75rem;letter-spacing:.04em}
+    .fac-card-url{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--teal2);text-decoration:none;letter-spacing:.04em;border:1px solid var(--teal2);border-radius:20px;padding:4px 12px;transition:.15s;margin-top:.5rem}
+    .fac-card-url:hover{background:var(--teal2);color:white}
+    .fac-card-btn{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:white;background:var(--teal2);border:none;border-radius:20px;padding:5px 14px;cursor:pointer;transition:.15s;margin-top:.5rem;margin-left:.5rem;font-family:var(--sans)}
+    .fac-card-btn:hover{background:var(--teal3)}
+    @media(max-width:640px){#facility-cards{grid-template-columns:1fr}}
+    </style>
+  </div>
+</div>
+
+<!-- 家族側：既存サービスの問題 -->
+<div class="problem-section section">
+  <div class="section-inner">
+    <div class="section-eyebrow">THE PROBLEM — FOR FAMILIES</div>
+    <h2 class="section-title">施設探しで<em>困っていませんか</em></h2>
+    <div style="max-width:700px;margin:0 auto">
+      <div class="problem-side family">
+        <div class="problem-label family">👨‍👩‍👧 家族の声</div>
+        <div class="problem-title">本当に合う施設を<br>安心して選びたい</div>
+        <ul class="problem-list">
+          <li>問い合わせた途端、複数の施設から営業電話が殺到した</li>
+          <li>手数料の高い施設に誘導されている気がして信頼できない</li>
+          <li>掲載情報が古く、実際の空室・料金と違った</li>
+          <li>地方の両親のための施設情報が少なく比較できない</li>
+          <li>費用の目安がわからないまま相談するしかなかった</li>
+        </ul>
+      </div>
+      <div style="background:var(--gold-pale);border:2px solid var(--gold);border-radius:var(--r);padding:1.5rem;margin-top:1rem">
+        <div style="font-size:11px;letter-spacing:.2em;color:var(--gold);font-weight:700;margin-bottom:.75rem">💡 KAIGO LINKなら</div>
+        <div style="font-size:13px;color:var(--ink2);line-height:1.9">
+          <strong>営業電話なし・個人情報は見学確定まで非開示・利用は完全無料。</strong><br>
+          まず介護施設ガイドで費用を試算してから、安心して施設を比較できます。
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 家族側：KAIGO LINKの特徴 -->
+<div class="features-section section">
+  <div class="section-inner">
+    <div class="section-eyebrow">WHY KAIGO LINK — FOR FAMILIES</div>
+    <h2 class="section-title">ご家族が<em>安心できる理由</em></h2>
+    <div class="features-grid">
+      <div class="feature-card"><span class="feature-badge fb-gold">安心</span><div class="feature-num">01</div><div class="feature-title">個人情報は見学確定まで非開示</div><div class="feature-body">問い合わせ段階では個人情報を施設に渡しません。営業電話の心配なく、ゆっくり比較検討できます。</div></div>
+      <div class="feature-card"><span class="feature-badge fb-gold">公平</span><div class="feature-num">02</div><div class="feature-title">手数料で誘導されない</div><div class="feature-body">掲載順位は手数料額ではなく条件一致度で決定。本当に条件に合う施設が上位に表示されます。</div></div>
+      <div class="feature-card"><span class="feature-badge fb-gold">無料</span><div class="feature-num">03</div><div class="feature-title">家族側の利用は完全無料</div><div class="feature-body">施設検索・見学申込・相談すべて無料。費用シミュレーターと連携して予算感を把握してから探せます。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 家族側：ご利用の流れ -->
+<div class="how-section section">
+  <div class="section-inner">
+    <div class="section-eyebrow" style="color:var(--teal3)">HOW IT WORKS — FOR FAMILIES</div>
+    <h2 class="section-title">施設を見つけるまでの<em>流れ</em></h2>
+    <div class="how-steps active" style="display:flex">
+      <div class="how-step"><div class="step-num">STEP 01</div><div class="step-title">費用を試算する</div><div class="step-body">まず介護施設ガイドで月額費用・年金との収支を確認。予算感を把握してから探す。</div></div>
+      <div class="how-step"><div class="step-num">STEP 02</div><div class="step-title">エリア・条件で検索</div><div class="step-body">親御さんのエリア・要介護度・希望する月額・施設タイプで絞り込み検索。</div></div>
+      <div class="how-step"><div class="step-num">STEP 03</div><div class="step-title">施設を比較する</div><div class="step-body">費用・サービス内容・口コミ・写真を比較。営業電話なしで安心して検討できる。</div></div>
+      <div class="how-step"><div class="step-num">STEP 04</div><div class="step-title">見学を申込む</div><div class="step-body">気に入った施設に見学申込。個人情報は見学確定まで施設に非開示。</div></div>
+      <div class="how-step"><div class="step-num">STEP 05</div><div class="step-title">見学・入居決定</div><div class="step-body">施設を直接見学して入居を決定。見学チェックリスト（介護施設ガイド内）を活用。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 家族側CTA -->
+<div class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-text">
+      <div class="section-eyebrow" style="color:rgba(250,247,242,.5);letter-spacing:.25em">GET STARTED</div>
+      <h2 class="section-title">親の施設探し、<em>安心してお任せください。</em></h2>
+      <p class="section-desc">家族側の利用は完全無料。まず費用を試算してから、地域の施設を比較しましょう。</p>
+    </div>
+    <div class="cta-cards">
+      <div class="cta-card">
+        <div class="cta-card-title">📊 まず費用を試算する</div>
+        <div class="cta-card-body">介護施設ガイドで月額費用・年金との収支を確認してから施設探しをスタート。</div>
+        <button class="cta-card-btn facility-btn" onclick="alert('介護施設ガイドを開きます（実装予定）')">費用シミュレーターを使う →</button>
+      </div>
+      <div class="cta-card">
+        <div class="cta-card-title">👨‍👩‍👧 施設を探す・相談する</div>
+        <div class="cta-card-body">エリアや条件を伝えていただければ、スタッフが施設探しをお手伝いします。</div>
+        <button class="cta-card-btn family-btn" onclick="openModal('family')">無料で相談する →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /panel-family -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">KAIGO LINK</div>
+    <div class="footer-links">
+      <span class="footer-link">プライバシーポリシー</span>
+      <span class="footer-link">利用規約</span>
+      <span class="footer-link">特定商取引法表示</span>
+      <span class="footer-link">お問い合わせ</span>
+    </div>
+    <div class="footer-copy">© 2025 KAIGO LINK　｜　本サービスは地域密着型の介護施設マッチングプラットフォームです。</div>
+  </div>
+</footer>
+
+<!-- MODAL：施設登録 -->
+<div class="modal-overlay" id="modal-facility">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('facility')">✕</button>
+    <div class="modal-title">施設登録のお申込み</div>
+    <div class="modal-sub">初月無料・審査完了後72時間以内に掲載開始</div>
+    <div class="form-row">
+      <div class="form-field"><label>施設名</label><input type="text" placeholder="〇〇ホーム"></div>
+      <div class="form-field"><label>施設タイプ</label>
+        <select><option>介護付き有料老人ホーム</option><option>住宅型有料老人ホーム</option><option>グループホーム</option><option>特別養護老人ホーム</option><option>その他</option></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-field"><label>都道府県</label>
+        <select id="pref-select"><option>選択してください</option><option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option><option>秋田県</option><option>山形県</option><option>福島県</option><option>茨城県</option><option>栃木県</option><option>群馬県</option><option>埼玉県</option><option>千葉県</option><option>東京都</option><option>神奈川県</option><option>新潟県</option><option>富山県</option><option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option><option>岐阜県</option><option>静岡県</option><option>愛知県</option><option>三重県</option><option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option><option>奈良県</option><option>和歌山県</option><option>鳥取県</option><option>島根県</option><option>岡山県</option><option>広島県</option><option>山口県</option><option>徳島県</option><option>香川県</option><option>愛媛県</option><option>高知県</option><option>福岡県</option><option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option><option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option></select>
+      </div>
+      <div class="form-field"><label>市区町村</label><input type="text" placeholder="例：浜松市"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-field"><label>担当者名</label><input type="text" placeholder="山田 太郎"></div>
+      <div class="form-field"><label>電話番号</label><input type="tel" placeholder="090-0000-0000"></div>
+    </div>
+    <div class="form-field"><label>メールアドレス</label><input type="email" placeholder="info@example.com"></div>
+    <div class="form-field"><label>希望プラン</label>
+      <select><option>スタータープラン（月額3,000円）</option><option>スタンダードプラン（月額8,000円）</option><option>プレミアムプラン（月額15,000円）</option><option>まだ決めていない</option></select>
+    </div>
+    <div class="form-field"><label>ご質問・備考（任意）</label><textarea placeholder="ご不明な点があればご記入ください"></textarea></div>
+    <button class="btn-submit" onclick="submitForm('facility')">無料登録を申し込む</button>
+    <div class="form-note">初月無料でお試しいただけます。しつこい営業は行いません。<br>登録内容は審査後、担当者よりご連絡いたします。</div>
+  </div>
+</div>
+
+<!-- MODAL：家族向け -->
+<div class="modal-overlay" id="modal-family">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('family')">✕</button>
+    <div class="modal-title">施設検索のご相談</div>
+    <div class="modal-sub">ご利用は完全無料・しつこい電話は一切ありません</div>
+    <div class="form-row">
+      <div class="form-field"><label>ご相談者のお名前</label><input type="text" placeholder="山田 花子"></div>
+      <div class="form-field"><label>メールアドレス</label><input type="email" placeholder="hanako@example.com"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-field"><label>入居を検討されているご本人の年齢</label><input type="number" placeholder="例：82" min="60" max="110"></div>
+      <div class="form-field"><label>要介護度</label>
+        <select><option>自立（認定なし）</option><option>要支援1〜2</option><option>要介護1〜2</option><option>要介護3〜5</option><option>未確認</option></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-field"><label>施設を探すエリア（都道府県）</label>
+        <select><option>選択してください</option><option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option><option>秋田県</option><option>山形県</option><option>福島県</option><option>茨城県</option><option>栃木県</option><option>群馬県</option><option>埼玉県</option><option>千葉県</option><option>東京都</option><option>神奈川県</option><option>新潟県</option><option>富山県</option><option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option><option>岐阜県</option><option>静岡県</option><option>愛知県</option><option>三重県</option><option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option><option>奈良県</option><option>和歌山県</option><option>鳥取県</option><option>島根県</option><option>岡山県</option><option>広島県</option><option>山口県</option><option>徳島県</option><option>香川県</option><option>愛媛県</option><option>高知県</option><option>福岡県</option><option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option><option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option></select>
+      </div>
+      <div class="form-field"><label>ご希望の月額予算</label>
+        <select><option>〜10万円</option><option>10〜15万円</option><option>15〜20万円</option><option>20万円以上</option><option>わからない</option></select>
+      </div>
+    </div>
+    <div class="form-field"><label>ご相談内容（任意）</label><textarea placeholder="施設タイプのご希望、急ぎ度合い、その他ご不明な点など"></textarea></div>
+    <button class="btn-submit" onclick="submitForm('family')">相談内容を送信する</button>
+    <div class="form-note">個人情報は施設には開示されません。担当スタッフよりメールにてご連絡いたします。<br>ご利用は完全無料です。</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+
+<script>
+function scrollTo(id){
+  const el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ─ ダイレクトジャンプ（スクロールなし・即座に移動） ─ */
+function jumpTo(mode){
+  document.querySelectorAll('.mode-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.mode-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('panel-'+mode).classList.add('active');
+  document.getElementById('tab-'+mode).classList.add('active');
+  setTimeout(()=>{
+    const mapId = mode==='facility' ? 'fac-map-wrap' : 'fam-map-wrap';
+    const el = document.getElementById(mapId);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 150);
+}
+
+/* ─ モード切替 ─ */
+function switchMode(mode){
+  jumpTo(mode);
+}
+
+/* ─ 施設側 都道府県選択 ─ */
+let selectedFacPref='';
+function selectFacPref(btn){
+  document.querySelectorAll('.pref-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedFacPref=btn.textContent;
+  const disp=document.getElementById('fac-area-display');
+  disp.textContent='選択中：'+selectedFacPref;
+  disp.classList.add('chosen');
+  document.getElementById('btn-fac-clear').style.display='inline-block';
+}
+function clearFacPref(){
+  document.querySelectorAll('.pref-btn').forEach(b=>b.classList.remove('selected'));
+  selectedFacPref='';
+  const disp=document.getElementById('fac-area-display');
+  disp.textContent='施設の都道府県を選択してください';
+  disp.classList.remove('chosen');
+  document.getElementById('btn-fac-clear').style.display='none';
+}
+function registerByArea(){
+  if(!selectedFacPref){alert('都道府県を選択してください。');return;}
+  openModal('facility');
+  setTimeout(()=>{
+    const sel=document.querySelector('#modal-facility #pref-select');
+    if(sel){for(let i=0;i<sel.options.length;i++){if(sel.options[i].text===selectedFacPref){sel.selectedIndex=i;break;}}}
+  },100);
+}
+
+/* ─ 地図風ブロック定義（日本の地理的位置を再現）─ */
+// グリッド6列×複数行で日本地図の位置関係を再現
+// [label, colStart, colSpan, prefs[]]
+const JP_MAP_BLOCKS = [
+  {label:'北海道', col:6, prefs:['北海道']},
+  {label:'東北',   col:5, prefs:['青森県','岩手県','秋田県','宮城県','山形県','福島県']},
+  {label:'関東',   col:5, prefs:['茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県']},
+  {label:'北陸',   col:4, prefs:['新潟県','富山県','石川県','福井県']},
+  {label:'甲信越', col:5, prefs:['山梨県','長野県','静岡県']},
+  {label:'東海',   col:4, prefs:['岐阜県','愛知県','三重県']},
+  {label:'近畿',   col:3, prefs:['滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県']},
+  {label:'中国',   col:2, prefs:['鳥取県','島根県','岡山県','広島県','山口県']},
+  {label:'四国',   col:3, prefs:['徳島県','香川県','愛媛県','高知県']},
+  {label:'九州',   col:1, prefs:['福岡県','佐賀県','長崎県','大分県','熊本県','宮崎県','鹿児島県']},
+  {label:'沖縄',   col:1, prefs:['沖縄県']},
+];
+
+function buildJpMap(containerId, mode){
+  // mode: 'fac'=施設側(teal), 'fam'=家族側(gold)
+  const container = document.getElementById(containerId);
+  if(!container) return;
+  let html = '';
+  JP_MAP_BLOCKS.forEach(block=>{
+    const isFam = mode === 'fam';
+    const btnClass = isFam ? 'jpmap-pref fam' : 'jpmap-pref';
+    const blockClass = isFam ? 'jpmap-block fam' : 'jpmap-block';
+    const onclickFn = isFam ? 'selectFamPrefMap' : 'selectFacPrefMap';
+    let prefsHtml = '';
+    block.prefs.forEach(pref=>{
+      const count = (FACILITY_DB[pref]||[]).length;
+      const hasFacClass = (count > 0 && isFam) ? ' has-fac' : '';
+      const badge = (count > 0 && isFam)
+        ? `<span style="background:var(--teal2);color:white;font-size:8px;padding:1px 4px;border-radius:8px;font-family:var(--mono)">${count}</span>`
+        : '';
+      prefsHtml += `<button class="${btnClass}${hasFacClass}" data-pref="${pref}" onclick="${onclickFn}(this)">${pref}${badge}</button>`;
+    });
+    html += `<div class="${blockClass}"><div class="jpmap-label">${block.label}</div><div class="jpmap-prefs">${prefsHtml}</div></div>`;
+  });
+  container.innerHTML = html;
+}
+
+/* 施設側 地図クリック */
+function selectFacPrefMap(btn){
+  document.querySelectorAll('#fac-jpmap .jpmap-pref').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedFacPref = btn.dataset.pref;
+  const disp = document.getElementById('fac-area-display');
+  disp.textContent = '選択中：' + selectedFacPref;
+  disp.classList.add('chosen');
+  document.getElementById('btn-fac-clear').style.display = 'inline-block';
+}
+
+/* 家族側 地図クリック */
+function selectFamPrefMap(btn){
+  document.querySelectorAll('#fam-jpmap .jpmap-pref').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedFamPref = btn.dataset.pref;
+  const disp = document.getElementById('fam-area-display');
+  disp.textContent = '選択中：' + selectedFamPref;
+  disp.classList.add('chosen');
+  document.getElementById('btn-fam-clear').style.display = 'inline-block';
+  showFacilityResults(selectedFamPref);
+}
+
+/* ─ 家族側 都道府県ボタンを件数付きで動的生成 ─ */
+const PREF_REGIONS = [
+  {label:'北海道・東北', prefs:['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県']},
+  {label:'関東',         prefs:['茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県']},
+  {label:'中部',         prefs:['新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県']},
+  {label:'近畿',         prefs:['三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県']},
+  {label:'中国',         prefs:['鳥取県','島根県','岡山県','広島県','山口県']},
+  {label:'四国',         prefs:['徳島県','香川県','愛媛県','高知県']},
+  {label:'九州・沖縄',   prefs:['福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県']},
+];
+
+function buildPrefButtons(){
+  // 地図に変更したのでこの関数は何もしない（互換性のため残す）
+}
+
+/* ─ clearFacPref の地図リセット対応 ─ */
+function clearFacPref(){
+  document.querySelectorAll('#fac-jpmap .jpmap-pref').forEach(b=>b.classList.remove('selected'));
+  selectedFacPref='';
+  const disp=document.getElementById('fac-area-display');
+  disp.textContent='施設の都道府県を選択してください';
+  disp.classList.remove('chosen');
+  document.getElementById('btn-fac-clear').style.display='none';
+}
+
+function clearFamPref(){
+  document.querySelectorAll('#fam-jpmap .jpmap-pref').forEach(b=>b.classList.remove('selected'));
+  selectedFamPref='';
+  const disp=document.getElementById('fam-area-display');
+  disp.textContent='都道府県を選択してください';
+  disp.classList.remove('chosen');
+  document.getElementById('btn-fam-clear').style.display='none';
+  document.getElementById('facility-results').style.display='none';
+}
+
+/* ─ 施設データベース ─ */
+const FACILITY_DB={
+  '静岡県':[
+    {
+      name:'ぽっかぽか熱海館 1号館',
+      area:'静岡県熱海市',
+      type:'介護施設',
+      url:'https://poka2.net',
+    },
+    {
+      name:'ぽっかぽか熱海館 2号館',
+      area:'静岡県熱海市',
+      type:'介護施設',
+      url:'https://poka2.net',
+    },
+  ],
+};
+// 旧buildJpMap（互換性のため残す）
+function buildJpMap(){}
+buildPrefButtons();
+
+/* ════════════════════════════════
+   D3 本格日本地図
+════════════════════════════════ */
+const KL_REGION_MAP = {
+  '北海道':0,
+  '青森県':1,'岩手県':1,'秋田県':1,'宮城県':1,'山形県':1,'福島県':1,
+  '茨城県':2,'栃木県':2,'群馬県':2,'埼玉県':2,'千葉県':2,'東京都':2,'神奈川県':2,
+  '新潟県':3,'富山県':3,'石川県':3,'福井県':3,'山梨県':3,'長野県':3,'岐阜県':3,'静岡県':3,'愛知県':3,
+  '三重県':4,'滋賀県':4,'京都府':4,'大阪府':4,'兵庫県':4,'奈良県':4,'和歌山県':4,
+  '鳥取県':5,'島根県':5,'岡山県':5,'広島県':5,'山口県':5,'徳島県':5,'香川県':5,'愛媛県':5,'高知県':5,
+  '福岡県':6,'佐賀県':6,'長崎県':6,'熊本県':6,'大分県':6,'宮崎県':6,'鹿児島県':6,'沖縄県':6
+};
+const KL_REGIONS = {
+  0:{name:'北海道',     prefs:['北海道']},
+  1:{name:'東北',       prefs:['青森県','岩手県','秋田県','宮城県','山形県','福島県']},
+  2:{name:'関東',       prefs:['東京都','神奈川県','埼玉県','千葉県','茨城県','栃木県','群馬県']},
+  3:{name:'中部',       prefs:['新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県']},
+  4:{name:'近畿',       prefs:['大阪府','兵庫県','京都府','滋賀県','奈良県','三重県','和歌山県']},
+  5:{name:'中国・四国', prefs:['岡山県','広島県','鳥取県','島根県','山口県','愛媛県','香川県','高知県','徳島県']},
+  6:{name:'九州・沖縄', prefs:['福岡県','佐賀県','長崎県','大分県','熊本県','宮崎県','鹿児島県','沖縄県']}
+};
+const KL_COLORS      = ['#88CCEE','#B8B0E8','#C8BCEE','#A8D660','#F5A830','#F4A0A0','#F08888'];
+const KL_COLORS_DARK = ['#1A4A5A','#2A2060','#1E1860','#244010','#5A3000','#5A1010','#5A0820'];
+const KL_PREF_CODES = {
+  '01':'北海道','02':'青森県','03':'岩手県','04':'宮城県','05':'秋田県','06':'山形県','07':'福島県',
+  '08':'茨城県','09':'栃木県','10':'群馬県','11':'埼玉県','12':'千葉県','13':'東京都','14':'神奈川県',
+  '15':'新潟県','16':'富山県','17':'石川県','18':'福井県','19':'山梨県','20':'長野県','21':'岐阜県',
+  '22':'静岡県','23':'愛知県','24':'三重県','25':'滋賀県','26':'京都府','27':'大阪府','28':'兵庫県',
+  '29':'奈良県','30':'和歌山県','31':'鳥取県','32':'島根県','33':'岡山県','34':'広島県','35':'山口県',
+  '36':'徳島県','37':'香川県','38':'愛媛県','39':'高知県','40':'福岡県','41':'佐賀県','42':'長崎県',
+  '43':'熊本県','44':'大分県','45':'宮崎県','46':'鹿児島県','47':'沖縄県'
+};
+let klFacSel='', klFamSel='';
+
+function klBuildMap(svgId, tipId, wrapId, mode){
+  const wrap = document.getElementById(wrapId);
+  const tip  = document.getElementById(tipId);
+
+  d3.json('https://unpkg.com/jpn-atlas@1/japan/japan.json').then(japan=>{
+    const features  = topojson.feature(japan, japan.objects.prefectures).features;
+    const mainFeats = features.filter(d=>String(d.id).substring(0,2).padStart(2,'0')!=='47');
+    const oki       = features.find( d=>String(d.id).substring(0,2).padStart(2,'0')==='47');
+
+    const W=780, H=580;
+    const hkBbox  = d3.geoBounds(mainFeats.find(d=>String(d.id).substring(0,2)==='01'));
+    const kgBbox  = d3.geoBounds(mainFeats.find(d=>String(d.id).substring(0,2)==='46'));
+    const needFlip = hkBbox[0][1] > kgBbox[0][1];
+
+    const proj = d3.geoIdentity().reflectY(needFlip)
+      .fitExtent([[10,18],[W-8,H-8]], {type:'FeatureCollection', features:mainFeats});
+    const path = d3.geoPath(proj);
+
+    const IW=140, IH=70;
+    const okiProj = d3.geoIdentity().reflectY(needFlip).fitExtent([[0,0],[IW,IH]], oki);
+    const okiPath = d3.geoPath(okiProj);
+
+    const svgEl = document.getElementById(svgId);
+    svgEl.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const svg = d3.select(svgEl);
+    svg.selectAll('*').remove();
+    const g = svg.append('g').attr('transform','translate(70,30)');
+
+    // 本土パス
+    g.selectAll('path.klmp').data(mainFeats).join('path')
+      .attr('class','klmp')
+      .attr('d', path)
+      .attr('stroke','#fff').attr('stroke-width',0.7)
+      .style('cursor','pointer')
+      .attr('fill', d=>{
+        const c = String(d.id).substring(0,2).padStart(2,'0');
+        return KL_COLORS[KL_REGION_MAP[KL_PREF_CODES[c]] ?? 0];
+      })
+      .on('mousemove', function(e,d){
+        const c = String(d.id).substring(0,2).padStart(2,'0');
+        const n = KL_PREF_CODES[c] || '';
+        const cnt = (FACILITY_DB[n]||[]).length;
+        const r = wrap.getBoundingClientRect();
+        tip.style.display='block';
+        tip.style.left=(e.clientX-r.left+12)+'px';
+        tip.style.top=(e.clientY-r.top-8)+'px';
+        tip.innerHTML = n + (cnt>0 ? ` <span style="background:#1D9E75;color:white;font-size:10px;padding:1px 6px;border-radius:8px;font-weight:700">${cnt}件</span>` : '');
+      })
+      .on('mouseleave', ()=>{ tip.style.display='none'; })
+      .on('click', function(e,d){
+        const c = String(d.id).substring(0,2).padStart(2,'0');
+        const n = KL_PREF_CODES[c];
+        if(!n) return;
+        const ri = KL_REGION_MAP[n] ?? 0;
+        if(mode==='fac') klOpenFacPanel(ri,n);
+        else klOpenFamPanel(ri,n);
+      });
+
+    // 都道府県ラベル（事前オフセット付き）
+    const PRE_ADJ={
+      '03':[11,0],'05':[-11,0],
+      '04':[10,0],'06':[-10,0],
+      '07':[8,0],'15':[-8,0],
+      '08':[8,6],'09':[4,1],'10':[2,1],'11':[-4,4],'12':[14,3],'13':[6,-11],'14':[0,14],'19':[0,6],'22':[-6,12],
+      '16':[9,-12],'17':[-9,0],
+      '18':[-6,-6],'21':[0,4],'23':[6,0],'24':[6,6],'28':[0,3],
+      '25':[4,2],'26':[-5,-8],'27':[-9,5],'29':[7,-8],'30':[0,12],
+      '31':[9,-8],'32':[-9,-2],'33':[0,0],'34':[0,0],'35':[0,-8],
+      '36':[7,3],'37':[-8,0],'38':[-7,-3],'39':[8,7],
+      '40':[-4,-12],'41':[-7,-6],'42':[-10,5],'43':[-5,-3],'44':[7,3],'45':[5,5],
+    };
+    g.selectAll('text.klpref').data(mainFeats).join('text')
+      .attr('class','klpref')
+      .attr('text-anchor','middle').attr('dominant-baseline','middle')
+      .attr('font-size',9).attr('font-family','sans-serif').attr('font-weight','700')
+      .attr('fill','#222').attr('stroke','white').attr('stroke-width',3)
+      .attr('paint-order','stroke').style('pointer-events','all').style('cursor','pointer')
+      .attr('x', d=>{
+        const c = String(d.id).substring(0,2).padStart(2,'0');
+        const cv = path.centroid(d);
+        const [ax] = PRE_ADJ[c]||[0,0];
+        return isFinite(cv[0]) ? cv[0]+ax : -999;
+      })
+      .attr('y', d=>{
+        const c = String(d.id).substring(0,2).padStart(2,'0');
+        const cv = path.centroid(d);
+        const ay = (PRE_ADJ[c]||[0,0])[1];
+        return isFinite(cv[1]) ? cv[1]+ay : -999;
+      })
+      .text(d=>{
+        const c = String(d.id).substring(0,2).padStart(2,'0');
+        return (KL_PREF_CODES[c]||'').replace(/[都府県]$/,'');
+      })
+      .on('click', function(e,d){
+        const c = String(d.id).substring(0,2).padStart(2,'0');
+        const n = KL_PREF_CODES[c];
+        if(!n) return;
+        const ri = KL_REGION_MAP[n] ?? 0;
+        if(mode==='fac') klOpenFacPanel(ri,n);
+        else klOpenFamPanel(ri,n);
+      });
+
+    // 沖縄インセット
+    const kagFeat = mainFeats.find(d=>String(d.id).substring(0,2).padStart(2,'0')==='46');
+    const kagBnds = kagFeat ? path.bounds(kagFeat) : [[200,400],[250,480]];
+    const IX = Math.max(6, kagBnds[0][0]-IW-20);
+    const IY = (kagBnds[0][1]+kagBnds[1][1])/2 - IH/2 + 50;
+    const inset = g.append('g').attr('transform',`translate(${IX},${IY})`);
+    inset.append('rect')
+      .attr('x',-4).attr('y',-20).attr('width',IW+8).attr('height',IH+24)
+      .attr('fill','rgba(240,235,224,0.92)').attr('stroke','#bbb').attr('stroke-width',0.8).attr('rx',4);
+    inset.append('text')
+      .attr('x',IW/2).attr('y',-6)
+      .attr('text-anchor','middle').attr('font-size',11).attr('fill','#555').attr('font-family','sans-serif')
+      .text('（沖縄県）');
+    inset.append('path').datum(oki)
+      .attr('d', okiPath)
+      .attr('fill',KL_COLORS[6]).attr('stroke','#fff').attr('stroke-width',0.7)
+      .style('cursor','pointer')
+      .on('mousemove', function(e){
+        const r = wrap.getBoundingClientRect();
+        const cnt = (FACILITY_DB['沖縄県']||[]).length;
+        tip.style.display='block';
+        tip.style.left=(e.clientX-r.left+12)+'px';
+        tip.style.top=(e.clientY-r.top-8)+'px';
+        tip.innerHTML = '沖縄県' + (cnt>0 ? ` <span style="background:#1D9E75;color:white;font-size:10px;padding:1px 6px;border-radius:8px;font-weight:700">${cnt}件</span>` : '');
+      })
+      .on('mouseleave', ()=>{ tip.style.display='none'; })
+      .on('click', ()=>{
+        if(mode==='fac') klOpenFacPanel(6,'沖縄県');
+        else klOpenFamPanel(6,'沖縄県');
+      });
+    inset.append('text')
+      .attr('x',IW/2).attr('y',IH/2)
+      .attr('text-anchor','middle').attr('dominant-baseline','middle')
+      .attr('font-size',8).attr('font-family','sans-serif').attr('font-weight','700')
+      .attr('fill','#222').attr('stroke','white').attr('stroke-width',2.5)
+      .attr('paint-order','stroke').style('pointer-events','none')
+      .text('沖縄');
+    const kagC = kagFeat ? path.centroid(kagFeat) : [200,450];
+    g.append('line')
+      .attr('x1',kagC[0]).attr('y1',kagC[1])
+      .attr('x2',IX+IW).attr('y2',IY+IH/2)
+      .attr('stroke','#aaa').attr('stroke-width',0.8)
+      .attr('stroke-dasharray','3,3').attr('opacity',0.5);
+
+  }).catch(()=>{
+    wrap.innerHTML='<p style="padding:1.5rem;font-size:13px;color:var(--ink3)">地図データを読み込めませんでした。ネット接続を確認してください。</p>';
+  });
+}
+
+
+function klOpenFacPanel(ri,clickedPref){
+  const r=KL_REGIONS[ri];
+  document.getElementById('fac-panel-title').textContent=r.name+' — '+r.prefs.length+'都道府県';
+  document.getElementById('fac-pref-list').innerHTML=r.prefs.map(p=>{
+    const cnt=(FACILITY_DB[p]||[]).length;
+    const badge=cnt>0?`<span class="kl-cnt">${cnt}</span>`:'';
+    return `<button class="kl-pb${p===klFacSel?' kl-sel':''}" onclick="klPickFac('${p}')">${p}${badge}</button>`;
+  }).join('');
+  document.getElementById('fac-pref-panel').style.display='block';
+  if(clickedPref) klPickFac(clickedPref);
+  setTimeout(()=>{
+    document.getElementById('fac-pref-panel').scrollIntoView({behavior:'smooth',block:'nearest'});
+  },50);
+}
+function klCloseFacPanel(){ document.getElementById('fac-pref-panel').style.display='none'; }
+function klPickFac(p){
+  klFacSel=p; selectedFacPref=p;
+  document.querySelectorAll('#fac-pref-list .kl-pb').forEach(b=>{
+    b.classList.toggle('kl-sel', b.textContent.replace(/\d/g,'').trim()===p);
+  });
+  document.getElementById('fac-selbar').style.display='flex';
+  document.getElementById('fac-selname').textContent=p;
+}
+function klClearFac(){
+  klFacSel=''; selectedFacPref='';
+  document.getElementById('fac-selbar').style.display='none';
+  document.querySelectorAll('#fac-pref-list .kl-pb').forEach(b=>b.classList.remove('kl-sel'));
+}
+
+function klOpenFamPanel(ri,clickedPref){
+  const r=KL_REGIONS[ri];
+  document.getElementById('fam-panel-title').textContent=r.name+' — '+r.prefs.length+'都道府県';
+  document.getElementById('fam-pref-list').innerHTML=r.prefs.map(p=>{
+    const cnt=(FACILITY_DB[p]||[]).length;
+    const badge=cnt>0?`<span class="kl-cnt">${cnt}</span>`:'';
+    return `<button class="kl-pb${p===klFamSel?' kl-sel-fam':''}" onclick="klPickFam('${p}')">${p}${badge}</button>`;
+  }).join('');
+  document.getElementById('fam-pref-panel').style.display='block';
+  if(clickedPref) klPickFam(clickedPref);
+  setTimeout(()=>{
+    document.getElementById('fam-pref-panel').scrollIntoView({behavior:'smooth',block:'nearest'});
+  },50);
+}
+function klCloseFamPanel(){ document.getElementById('fam-pref-panel').style.display='none'; }
+function klPickFam(p){
+  klFamSel=p; selectedFamPref=p;
+  document.querySelectorAll('#fam-pref-list .kl-pb').forEach(b=>{
+    b.classList.toggle('kl-sel-fam', b.textContent.replace(/\d/g,'').trim()===p);
+  });
+  document.getElementById('fam-selbar').style.display='flex';
+  document.getElementById('fam-selname').textContent=p;
+  showFacilityResults(p);
+}
+function klClearFam(){
+  klFamSel=''; selectedFamPref='';
+  document.getElementById('fam-selbar').style.display='none';
+  document.getElementById('facility-results').style.display='none';
+  document.querySelectorAll('#fam-pref-list .kl-pb').forEach(b=>b.classList.remove('kl-sel-fam'));
+}
+
+klBuildMap('fac-svg','fac-tip','fac-map-wrap','fac');
+klBuildMap('fam-svg','fam-tip','fam-map-wrap','fam');
+
+/* ─ 家族側 都道府県選択 ─ */
+let selectedFamPref='';
+function selectFamPref(btn){
+  document.querySelectorAll('.fam-pref-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedFamPref = btn.dataset.pref || btn.childNodes[0].textContent.trim();
+  const disp=document.getElementById('fam-area-display');
+  disp.textContent='選択中：'+selectedFamPref;
+  disp.classList.add('chosen');
+  document.getElementById('btn-fam-clear').style.display='inline-block';
+  showFacilityResults(selectedFamPref);
+}
+function clearFamPref(){
+  document.querySelectorAll('.fam-pref-btn').forEach(b=>b.classList.remove('selected'));
+  selectedFamPref='';
+  const disp=document.getElementById('fam-area-display');
+  disp.textContent='都道府県を選択してください';
+  disp.classList.remove('chosen');
+  document.getElementById('btn-fam-clear').style.display='none';
+  document.getElementById('facility-results').style.display='none';
+}
+function searchByFamArea(){
+  if(!selectedFamPref){alert('都道府県を選択してください。');return;}
+  showFacilityResults(selectedFamPref);
+  document.getElementById('facility-results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function showFacilityResults(pref){
+  const resultArea=document.getElementById('facility-results');
+  const heading=document.getElementById('results-heading');
+  const cards=document.getElementById('facility-cards');
+  const noResult=document.getElementById('no-results');
+  const facilities=FACILITY_DB[pref]||[];
+  heading.textContent=pref+' の施設一覧（'+facilities.length+'件）';
+  resultArea.style.display='block';
+  if(facilities.length===0){
+    cards.style.display='none';
+    noResult.style.display='block';
+  } else {
+    noResult.style.display='none';
+    cards.style.display='grid';
+    cards.innerHTML=facilities.map(f=>`
+      <div class="fac-card">
+        <div class="fac-card-name">${f.name}</div>
+        <div class="fac-card-area">📍 ${f.area}　｜　${f.type}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:.5rem">
+          <a class="fac-card-url" href="${f.url}" target="_blank" rel="noopener">🌐 ホームページを見る</a>
+          <button class="fac-card-btn" onclick="openModal('family')">見学を申込む →</button>
+        </div>
+      </div>`).join('');
+  }
+  // 施設一覧が見やすい位置へスクロール
+  setTimeout(()=>{
+    const el = document.getElementById('scroll-results-top');
+    if(el){
+      const y = el.getBoundingClientRect().top + window.pageYOffset - 130;
+      window.scrollTo({top: Math.max(0, y), behavior:'smooth'});
+    }
+  }, 100);
+}
+
+function openModal(type){
+  document.getElementById('modal-'+type).classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(type){
+  document.getElementById('modal-'+type).classList.remove('open');
+  document.body.style.overflow='';
+}
+// オーバーレイクリックで閉じる
+document.querySelectorAll('.modal-overlay').forEach(el=>{
+  el.addEventListener('click',e=>{
+    if(e.target===el){
+      el.classList.remove('open');
+      document.body.style.overflow='';
+    }
+  });
+});
+
+function switchHow(type,btn){
+  document.querySelectorAll('.how-steps').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.how-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('how-'+type).classList.add('active');
+  btn.classList.add('active');
+}
+
+function submitForm(type){
+  closeModal(type);
+  const msg=type==='facility'
+    ?'施設登録のお申込みを受け付けました。\n担当者より72時間以内にご連絡いたします。\nありがとうございました。'
+    :'ご相談内容を受け付けました。\n担当スタッフよりメールにてご連絡いたします。\nありがとうございました。';
+  setTimeout(()=>alert(msg),200);
+}
+</script>
+
+<!-- ══ Stripe 決済モーダル（KAIGO LINK）══ -->
+<style>
+.sk-overlay{position:fixed;inset:0;background:rgba(30,26,20,.75);z-index:300;display:none;align-items:center;justify-content:center;padding:1.5rem}
+.sk-overlay.open{display:flex}
+.sk-modal{background:var(--cream);border-radius:var(--r);padding:2rem;max-width:460px;width:100%;position:relative}
+.sk-title{font-family:var(--serif);font-size:18px;font-weight:600;margin-bottom:.25rem;letter-spacing:.04em;color:var(--ink)}
+.sk-sub{font-size:11px;color:var(--ink3);margin-bottom:1.5rem;letter-spacing:.04em}
+.sk-price-box{display:flex;align-items:center;justify-content:space-between;background:var(--teal-pale);border:1px solid var(--teal2);border-radius:var(--r);padding:.875rem 1rem;margin-bottom:1.25rem}
+.sk-price-label{font-size:12px;color:var(--teal2);font-weight:500}
+.sk-price-amt{font-family:var(--mono);font-size:22px;color:var(--teal2)}
+.sk-field{margin-bottom:.875rem}
+.sk-field label{display:block;font-size:11px;color:var(--ink3);margin-bottom:4px;letter-spacing:.04em}
+.sk-field input{width:100%;padding:9px 12px;font-size:13px;font-family:var(--sans);border:1px solid var(--border2);border-radius:var(--r);background:white;color:var(--ink)}
+.sk-field input:focus{outline:none;border-color:var(--teal2);box-shadow:0 0 0 3px rgba(26,92,88,.08)}
+#sk-card-element{padding:10px 12px;border:1px solid var(--border2);border-radius:var(--r);background:white;min-height:40px}
+.sk-error{font-size:11px;color:var(--red);margin-top:.5rem;min-height:16px}
+.sk-pay-btn{display:block;width:100%;padding:13px;font-family:var(--sans);font-size:12px;letter-spacing:.14em;font-weight:700;background:var(--teal2);color:white;border:none;border-radius:var(--r);cursor:pointer;transition:.2s;margin-top:1rem}
+.sk-pay-btn:hover{background:var(--teal3)}
+.sk-pay-btn:disabled{opacity:.6;cursor:not-allowed}
+.sk-close{position:absolute;top:.875rem;right:.875rem;background:none;border:none;font-size:18px;color:var(--ink3);cursor:pointer;padding:4px 8px;border-radius:var(--r)}
+.sk-close:hover{color:var(--ink);background:var(--warm)}
+.sk-note{font-size:10px;color:var(--ink3);text-align:center;margin-top:.75rem;line-height:1.7}
+</style>
+
+<div class="sk-overlay" id="sk-overlay">
+  <div class="sk-modal">
+    <button class="sk-close" onclick="closeKaigoStripe()">✕</button>
+    <div class="sk-title" id="sk-title">プランお申込み</div>
+    <div class="sk-sub">Stripe セキュア決済 — クレジットカード / デビットカード対応</div>
+    <div class="sk-price-box">
+      <span class="sk-price-label" id="sk-plan-name">プラン名</span>
+      <span class="sk-price-amt">¥<span id="sk-price">0</span><span style="font-size:13px;color:var(--teal2)">/年</span></span>
+    </div>
+    <div class="sk-field">
+      <label>施設名・担当者名</label>
+      <input type="text" id="sk-name" placeholder="〇〇ホーム　山田太郎">
+    </div>
+    <div class="sk-field">
+      <label>メールアドレス</label>
+      <input type="email" id="sk-email" placeholder="info@example.com">
+    </div>
+    <div class="sk-field">
+      <label>カード情報</label>
+      <div id="sk-card-element"></div>
+    </div>
+    <div class="sk-error" id="sk-error"></div>
+    <button class="sk-pay-btn" id="sk-pay-btn" onclick="handleKaigoPayment()">
+      💳 安全にお申込みする
+    </button>
+    <div class="sk-note">
+      SSL暗号化通信で保護されています。カード情報はStripe社のサーバーで安全に処理されます。<br>
+      初月無料プランは翌月から課金が開始されます。
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   Stripe 決済（KAIGO LINK）
+   ──────────────────────────────────────
+   ★ 本番運用前に以下を設定してください：
+   1. pk_live_YOUR_PUBLISHABLE_KEY_HERE を
+      Stripeダッシュボードの公開可能キーに差し替え
+   2. KAIGO_PRICE_IDS の各IDを製品カタログの
+      Price ID に差し替え（月額サブスクリプション）
+   3. サーバーサイドでSubscription作成APIを実装
+══════════════════════════════════════════ */
+
+const KAIGO_STRIPE_KEY = 'pk_live_YOUR_PUBLISHABLE_KEY_HERE';
+
+const KAIGO_PRICE_IDS = {
+  starter:  'price_YOUR_STARTER_PRICE_ID',
+  standard: 'price_YOUR_STANDARD_PRICE_ID',
+  premium:  'price_YOUR_PREMIUM_PRICE_ID',
+};
+
+let kaigoStripe = null;
+let kaigoCard = null;
+let kaigoProductId = null;
+
+function loadStripeJS(cb){
+  if(window.Stripe){cb();return;}
+  const s=document.createElement('script');
+  s.src='https://js.stripe.com/v3/';
+  s.onload=cb;
+  document.head.appendChild(s);
+}
+
+function openKaigoStripe(planId, planName, amount){
+  kaigoProductId = planId;
+  document.getElementById('sk-title').textContent = planName + ' お申込み';
+  document.getElementById('sk-plan-name').textContent = planName;
+  document.getElementById('sk-price').textContent = parseInt(amount).toLocaleString();
+  document.getElementById('sk-error').textContent = '';
+  document.getElementById('sk-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  loadStripeJS(()=>{
+    if(!kaigoStripe){
+      kaigoStripe = Stripe(KAIGO_STRIPE_KEY);
+      const els = kaigoStripe.elements();
+      kaigoCard = els.create('card',{
+        style:{base:{fontSize:'13px',fontFamily:"'Zen Kaku Gothic New',sans-serif",color:'#1e1a14','::placeholder':{color:'#7a7060'}}},
+        hidePostalCode:true
+      });
+      kaigoCard.mount('#sk-card-element');
+      kaigoCard.on('change',e=>{
+        document.getElementById('sk-error').textContent = e.error?e.error.message:'';
+      });
+    }
+  });
+}
+
+function closeKaigoStripe(){
+  document.getElementById('sk-overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+document.getElementById('sk-overlay').addEventListener('click',function(e){
+  if(e.target===this)closeKaigoStripe();
+});
+
+async function handleKaigoPayment(){
+  const name = document.getElementById('sk-name').value.trim();
+  const email = document.getElementById('sk-email').value.trim();
+  if(!name){document.getElementById('sk-error').textContent='施設名・担当者名を入力してください。';return;}
+  if(!email||!email.includes('@')){document.getElementById('sk-error').textContent='メールアドレスを正しく入力してください。';return;}
+  const btn = document.getElementById('sk-pay-btn');
+  btn.disabled=true;btn.textContent='処理中...';
+  document.getElementById('sk-error').textContent='';
+  try{
+    /*
+     * ★ 本番実装時：
+     * await fetch('/api/create-subscription', {
+     *   method:'POST',
+     *   headers:{'Content-Type':'application/json'},
+     *   body: JSON.stringify({
+     *     priceId: KAIGO_PRICE_IDS[kaigoProductId],
+     *     email, name
+     *   })
+     * }) でSubscriptionを作成してください
+     */
+    alert(
+      '【Stripe決済 実装ガイド - KAIGO LINK】\n\n' +
+      '本番運用には以下の設定が必要です：\n\n' +
+      '① Stripeダッシュボードで公開可能キーを取得\n' +
+      '   → KAIGO_STRIPE_KEY を差し替え\n\n' +
+      '② 製品カタログで月額サブスクリプションを作成\n' +
+      '   スタータープラン：3,000円/月\n' +
+      '   スタンダードプラン：7,000円/月（年払い）\n' +
+      '   プレミアムプラン：12,000円/月（年払い）\n' +
+      '   → KAIGO_PRICE_IDS を差し替え\n\n' +
+      '③ サーバーサイドでSubscription作成APIを実装'
+    );
+  }catch(err){
+    document.getElementById('sk-error').textContent='エラー：'+err.message;
+  }finally{
+    btn.disabled=false;btn.textContent='💳 安全にお申込みする';
+  }
+}
+</script>
+</body>
+</html>

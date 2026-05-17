@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIFE COMPASS｜人生後半の羅針盤</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2EBD9;
+  --bg2:#E8DEC8;
+  --bg3:#DDD1B8;
+  --surface:#FDFAF5;
+  --ink:#2C1A0A;
+  --ink2:#6B4A30;
+  --ink3:#A08060;
+  --gold:#7A4E1E;
+  --gold2:#A07040;
+  --gold3:#C8965A;
+  --gold-pale:rgba(122,78,30,.10);
+  --navy:#1e2d4a;
+  --navy2:#2a4070;
+  --sage:#2a4a30;
+  --sage2:#3d6b45;
+  --rust:#4a2010;
+  --rust2:#7b4030;
+  --border:rgba(122,78,30,.22);
+  --border2:rgba(90,62,40,.12);
+  --r:6px;
+  --serif:'Shippori Mincho',serif;
+  --sans:'Noto Sans JP',sans-serif;
+  --mono:'DM Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.7;min-height:100vh}
+
+/* ─── HEADER ─── */
+header{padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;height:64px;border-bottom:1px solid var(--border)}
+.logo-wrap{display:flex;align-items:center;gap:12px}
+.logo-ring{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center}
+.logo-ring svg{width:18px;height:18px}
+.logo-text{font-family:var(--serif);font-size:16px;color:var(--gold);letter-spacing:.18em;font-weight:600}
+.logo-sub{font-size:9px;color:var(--ink3);letter-spacing:.22em;display:block;margin-top:-3px;font-weight:300}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-link{font-size:11px;letter-spacing:.1em;color:var(--ink3);text-decoration:none;cursor:pointer;transition:.2s}
+.nav-link:hover{color:var(--gold2)}
+.nav-cta{font-size:11px;letter-spacing:.1em;padding:7px 18px;border:1px solid var(--gold);color:var(--gold);background:transparent;cursor:pointer;border-radius:var(--r);transition:.2s;font-family:var(--sans)}
+.nav-cta:hover{background:var(--gold);color:var(--bg)}
+
+/* ─── HERO ─── */
+.hero{padding:5rem 2.5rem 4rem;text-align:center;position:relative;overflow:hidden;max-width:900px;margin:0 auto}
+.hero-eyebrow{font-size:12px;letter-spacing:.4em;color:#5A3010;margin-bottom:1.5rem;font-weight:400}
+.hero-title{font-family:var(--serif);font-size:clamp(28px,5vw,52px);font-weight:800;line-height:1.25;letter-spacing:.06em;margin-bottom:1.25rem;color:var(--ink)}
+.hero-title em{color:var(--gold2);font-style:normal}
+.hero-divider{width:48px;height:1px;background:var(--gold);margin:0 auto 1.25rem;opacity:.6}
+.hero-desc{font-size:15px;color:#5A3A20;max-width:480px;margin:0 auto 3rem;line-height:2;font-weight:400}
+
+/* ─── 大きな円のアプリ選択 ─── */
+.orbit-section{width:100%;max-width:900px;margin:0 auto 4rem;padding:0 1rem;position:relative;height:660px}
+
+/* 3つのアプリカード 密接三角形配置 */
+.app-card{position:absolute;width:320px;cursor:pointer;transition:transform .25s ease;text-align:center}
+.app-card:hover .app-circle{border-color:var(--gold2)}
+.app-card:hover .app-circle-inner{opacity:.15}
+
+/* 上中央（PENSIGN） */
+.app-card.top{top:0;left:50%;transform:translateX(-50%)}
+.app-card.top:hover{transform:translateX(-50%) translateY(-8px)}
+
+/* 左下（AKIYA） 上の丸とほぼ接する位置 */
+.app-card.btl{top:290px;left:50%;transform:translateX(calc(-100% - 10px))}
+.app-card.btl:hover{transform:translateX(calc(-100% - 10px)) translateY(-8px)}
+
+/* 右下（SATSUKI） 上の丸とほぼ接する位置 */
+.app-card.btr{top:290px;left:50%;transform:translateX(10px)}
+.app-card.btr:hover{transform:translateX(10px) translateY(-8px)}
+
+/* 円形カード本体 */
+.app-circle{width:320px;height:320px;border-radius:50%;border:1.5px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;position:relative;overflow:hidden;transition:.25s;margin:0 auto}
+.app-circle-inner{position:absolute;inset:0;border-radius:50%;opacity:.08;transition:.25s}
+.app-circle-icon{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1}
+.app-circle-icon svg{width:32px;height:32px}
+.app-circle-name{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:.06em;text-align:center;line-height:1.5;position:relative;z-index:1;color:var(--ink)}
+.app-circle-en{font-size:11px;letter-spacing:.18em;color:var(--ink3);position:relative;z-index:1;margin-top:-6px}
+.app-card.akiya .app-circle-name{color:#5a9e4e!important}
+.app-card.satsuki .app-circle-name{color:#c4622a!important}
+
+/* 色別 */
+.app-card.pensign .app-circle{border-color:rgba(122,78,30,.18);background:#EAE0CA}
+.app-card.pensign .app-circle-inner{opacity:0}
+.app-card.pensign:hover .app-circle{border-color:var(--gold2);background:#E2D6BC}
+.app-card.pensign .app-circle-icon{background:rgba(122,78,30,.12)}
+
+.app-card.akiya .app-circle{border-color:rgba(90,62,40,.22);background:#DDD1B8}
+.app-card.akiya .app-circle-inner{opacity:0}
+.app-card.akiya:hover .app-circle{border-color:#5a9e4e;background:#D4C8AC}
+.app-card.akiya .app-circle-icon{background:rgba(61,107,69,.15)}
+
+.app-card.satsuki .app-circle{border-color:rgba(90,62,40,.28);background:#D0C4A4}
+.app-card.satsuki .app-circle-inner{opacity:0}
+.app-card.satsuki:hover .app-circle{border-color:#a06840;background:#C8BA98}
+.app-card.satsuki .app-circle-icon{background:rgba(123,64,48,.15)}
+
+/* コネクタライン */
+.connector{position:absolute;background:var(--border);pointer-events:none}
+
+/* ラベル（円の外側）→ 非表示 */
+.app-card-label{display:none}
+
+/* 円内の「開く」ボタン */
+.app-circle-open{position:relative;z-index:1;margin-top:4px;font-size:11px;letter-spacing:.14em;color:var(--gold);font-family:var(--mono);opacity:0;transition:.25s;border:1px solid rgba(200,160,80,.4);border-radius:20px;padding:4px 16px}
+.app-card.akiya .app-circle-open{color:#5a9e4e;border-color:rgba(90,158,78,.4)}
+.app-card.satsuki .app-circle-open{color:#c4622a;border-color:rgba(196,98,42,.4)}
+.app-card:hover .app-circle-open{opacity:1}
+
+/* ─── 説明パネル ─── */
+.app-detail{display:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem 2rem;margin:0 auto;max-width:700px;margin-bottom:1.5rem;position:relative}
+.app-detail.active{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.detail-header{display:flex;align-items:center;gap:14px;margin-bottom:1rem}
+.detail-icon{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.detail-name{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink);letter-spacing:.08em}
+.detail-en{font-size:9px;letter-spacing:.2em;color:var(--ink3);display:block;margin-top:1px}
+.detail-desc{font-size:12px;color:var(--ink3);line-height:1.9;margin-bottom:1rem}
+.detail-features{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.25rem}
+.feature-tag{font-size:10px;padding:3px 10px;border:1px solid var(--border);border-radius:20px;color:var(--ink3);letter-spacing:.06em}
+.btn-launch{display:inline-flex;align-items:center;gap:8px;padding:10px 24px;font-family:var(--serif);font-size:12px;letter-spacing:.15em;font-weight:600;border:1px solid var(--gold);color:var(--gold);background:transparent;cursor:pointer;border-radius:var(--r);transition:.2s}
+.btn-launch:hover{background:var(--gold);color:var(--bg)}
+.btn-launch-arrow{font-size:14px;transition:.2s}
+.btn-launch:hover .btn-launch-arrow{transform:translateX(3px)}
+.detail-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--ink3);cursor:pointer;font-size:18px;padding:4px 8px;border-radius:var(--r);transition:.15s;font-family:var(--mono)}
+.detail-close:hover{color:var(--ink);background:var(--bg3)}
+
+/* ─── 特徴セクション ─── */
+.features-section{max-width:900px;margin:0 auto;padding:0 2.5rem 4rem}
+.section-title{font-family:var(--serif);font-size:11px;letter-spacing:.3em;color:var(--gold);text-align:center;margin-bottom:2rem;font-weight:300}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2)}
+.feature-item{background:#A8956A;padding:1.5rem;text-align:center}
+.feature-num{font-family:var(--mono);font-size:28px;font-weight:300;color:#F5EFE0;letter-spacing:.04em;line-height:1;margin-bottom:.5rem}
+.feature-title{font-family:var(--serif);font-size:15px;font-weight:600;color:#F5EFE0;margin-bottom:.4rem}
+.feature-desc{font-size:13px;color:rgba(245,239,224,.85);line-height:1.8}
+
+/* ─── コンセプト ─── */
+.concept-section{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3rem 2.5rem;text-align:center;max-width:100%}
+.concept-section p{font-family:var(--serif);font-size:clamp(14px,2vw,18px);color:var(--ink2);line-height:2;letter-spacing:.06em;max-width:600px;margin:0 auto}
+.concept-section em{color:var(--gold2);font-style:normal}
+
+/* ─── CTA ─── */
+.cta-section{padding:3.5rem 2.5rem;text-align:center}
+.cta-section h2{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--ink);letter-spacing:.1em;margin-bottom:.75rem}
+.cta-section p{font-size:12px;color:var(--ink3);margin-bottom:1.5rem;line-height:2}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-cta{font-family:var(--sans);font-size:12px;letter-spacing:.1em;padding:12px 28px;border-radius:var(--r);cursor:pointer;transition:.2s;font-weight:500}
+.btn-cta.p{background:var(--gold);color:var(--bg);border:1px solid var(--gold)}
+.btn-cta.p:hover{background:var(--gold2)}
+.btn-cta.s{background:transparent;color:var(--ink2);border:1px solid var(--border2)}
+.btn-cta.s:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ─── FOOTER ─── */
+footer{border-top:1px solid var(--border);padding:1.5rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.footer-logo{font-family:var(--serif);font-size:13px;color:var(--gold);letter-spacing:.15em}
+.footer-copy{font-size:10px;color:var(--ink3);letter-spacing:.1em}
+.footer-links{display:flex;gap:16px}
+.footer-link{font-size:10px;color:var(--ink3);letter-spacing:.08em;text-decoration:none;cursor:pointer}
+.footer-link:hover{color:var(--gold2)}
+
+@media(max-width:900px){
+  .orbit-section{height:720px}
+  .app-circle{width:260px;height:260px}
+  .app-card{width:260px}
+  .app-circle-name{font-size:16px}
+  .app-card.btl{left:10px}
+  .app-card.btr{right:10px}
+}
+@media(max-width:680px){
+  .orbit-section{height:auto;position:static;display:flex;flex-direction:column;align-items:center;gap:2.5rem;margin-bottom:3rem}
+  .app-card{position:static;width:280px;transform:none!important}
+  .app-card:hover{transform:translateY(-6px)!important}
+  .app-circle{width:280px;height:280px}
+  .app-circle-name{font-size:16px}
+  .features-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-wrap">
+    <div class="logo-ring">
+      <svg viewBox="0 0 18 18" fill="none">
+        <circle cx="9" cy="9" r="7.5" stroke="#7A4E1E" stroke-width="1"/>
+        <line x1="9" y1="2" x2="9" y2="9" stroke="#7A4E1E" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="9" y1="9" x2="13" y2="12" stroke="#7A4E1E" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="9" cy="9" r="1.2" fill="#c8a050"/>
+      </svg>
+    </div>
+    <div>
+      <span class="logo-text">LIFE COMPASS</span>
+      <span class="logo-sub">人生後半の羅針盤</span>
+    </div>
+  </div>
+  <nav class="nav-links">
+    <span class="nav-link" onclick="openApp('pensign')">年金・生活費</span>
+    <span class="nav-link" onclick="openApp('akiya')">空き家問題</span>
+    <span class="nav-link" onclick="openApp('satsuki')">介護施設ガイド</span>
+    <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">無料相談</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">LIFE COMPASS — 人生後半のすべてを、ここから。</div>
+  <h1 class="hero-title">知ることが、<em>最大の備え</em>だ。</h1>
+  <div class="hero-divider"></div>
+  <p class="hero-desc">年金・老後資金の設計から、実家の空き家問題、両親の住まいまで。<br>40代・50代・60代のリアルな課題に、数字で向き合うツール群。</p>
+
+  <!-- ─── 3つのアプリカード 三角形配置 ─── -->
+  <div class="orbit-section">
+
+    <!-- アプリカード 1：PENSIGN（上） -->
+    <div class="app-card pensign top" onclick="openApp('pensign')">
+      <div class="app-circle">
+        <div class="app-circle-inner"></div>
+        <div class="app-circle-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+            <path d="M4 17l4-8 4 6 3-4 3 6" stroke="#7A4E1E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20" cy="5" r="2" stroke="#7A4E1E" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div class="app-circle-name">年金・<br>生活費設計</div>
+        <div class="app-circle-en">PENSIGN</div>
+        <div class="app-circle-open">→ 開く</div>
+      </div>
+      <div class="app-card-label">
+        <div class="app-card-label-main">年金・生活費設計</div>
+        <div class="app-card-label-sub">手取り・資産推移を試算</div>
+        <div class="app-card-label-arrow">→ 開く</div>
+      </div>
+    </div>
+
+    <!-- アプリカード 2：AKIYA（左下） -->
+    <div class="app-card akiya btl" onclick="openApp('akiya')">
+      <div class="app-circle">
+        <div class="app-circle-inner"></div>
+        <div class="app-circle-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+            <path d="M3 10l9-7 9 7v10a1 1 0 01-1 1H4a1 1 0 01-1-1V10z" stroke="#5a9e4e" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M9 21V12h6v9" stroke="#5a9e4e" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M12 7l4 4" stroke="#5a9e4e" stroke-width="1" stroke-linecap="round" opacity=".5"/>
+          </svg>
+        </div>
+        <div class="app-circle-name" style="color:#d4f0d0">空き家<br>問題解決</div>
+        <div class="app-circle-en" style="color:#5a9e4e">AKIYA COMPASS</div>
+        <div class="app-circle-open">→ 開く</div>
+      </div>
+      <div class="app-card-label">
+        <div class="app-card-label-main">空き家問題解決</div>
+        <div class="app-card-label-sub">解体・税・リスクを診断</div>
+        <div class="app-card-label-arrow" style="color:#5a9e4e">→ 開く</div>
+      </div>
+    </div>
+
+    <!-- アプリカード 3：SATSUKI（右下） -->
+    <div class="app-card satsuki btr" onclick="openApp('satsuki')">
+      <div class="app-circle">
+        <div class="app-circle-inner"></div>
+        <div class="app-circle-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="8" width="18" height="13" rx="2" stroke="#c4622a" stroke-width="1.3"/>
+            <path d="M8 8V6a4 4 0 018 0v2" stroke="#c4622a" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M12 13v3M10 14h4" stroke="#c4622a" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="app-circle-name" style="color:#f5d4c0">介護施設</div>
+        <div class="app-circle-en" style="color:#c4622a">SATSUKI GUIDE</div>
+        <div class="app-circle-open">→ 開く</div>
+      </div>
+      <div class="app-card-label">
+        <div class="app-card-label-main">介護施設ガイド</div>
+        <div class="app-card-label-sub">費用・選び方を完全解説</div>
+        <div class="app-card-label-arrow" style="color:#c4622a">→ 開く</div>
+      </div>
+    </div>
+
+  </div><!-- /orbit-section -->
+
+  <!-- ─── 詳細パネル ─── -->
+  <div id="detail-pensign" class="app-detail">
+    <button class="detail-close" onclick="closeDetail()">✕</button>
+    <div class="detail-header">
+      <div class="detail-icon" style="background:rgba(200,160,80,.15)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M4 17l4-8 4 6 3-4 3 6" stroke="#7A4E1E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20" cy="5" r="2" stroke="#7A4E1E" stroke-width="1.2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="detail-name">PENSIGN<span class="detail-en">年金・生活費シミュレーション</span></div>
+      </div>
+    </div>
+    <p class="detail-desc">年金受給額（繰上げ・繰下げ対応）から所得税・住民税・介護保険料を差し引いた手取り月額を試算。老後の生活費・イベント支出・インフレを加味した資産取り崩しグラフで、何歳まで資産が持つかを可視化します。</p>
+    <div class="detail-features">
+      <span class="feature-tag">繰上げ・繰下げ試算</span>
+      <span class="feature-tag">手取り自動計算</span>
+      <span class="feature-tag">生涯受給総額</span>
+      <span class="feature-tag">イベント支出管理</span>
+      <span class="feature-tag">資産枯渇予測</span>
+      <span class="feature-tag">インフレ・利回り考慮</span>
+    </div>
+    <button class="btn-launch" onclick="launchApp('pensign_pro.html')">
+      PENSIGNを開く <span class="btn-launch-arrow">→</span>
+    </button>
+  </div>
+
+  <div id="detail-akiya" class="app-detail">
+    <button class="detail-close" onclick="closeDetail()">✕</button>
+    <div class="detail-header">
+      <div class="detail-icon" style="background:rgba(61,107,69,.2)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M3 10l9-7 9 7v10a1 1 0 01-1 1H4a1 1 0 01-1-1V10z" stroke="#5a9e4e" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M9 21V12h6v9" stroke="#5a9e4e" stroke-width="1.3" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="detail-name">AKIYA COMPASS<span class="detail-en">実家・空き家 問題解決ナビ</span></div>
+      </div>
+    </div>
+    <p class="detail-desc">解体費用（坪数×構造×エリア）の試算から固定資産税の現状・解体後比較、解体vs保有の損益グラフ、空き家リスク診断まで。「このまま放置でいいのか」を数字で判断できます。</p>
+    <div class="detail-features">
+      <span class="feature-tag">解体費用試算</span>
+      <span class="feature-tag">固定資産税計算</span>
+      <span class="feature-tag">解体 vs 保有 比較</span>
+      <span class="feature-tag">空き家リスク診断</span>
+      <span class="feature-tag">アスベスト考慮</span>
+      <span class="feature-tag">特定空き家リスク</span>
+    </div>
+    <button class="btn-launch" style="border-color:#5a9e4e;color:#5a9e4e" onmouseover="this.style.background='#5a9e4e';this.style.color='#0e0d0b'" onmouseout="this.style.background='transparent';this.style.color='#5a9e4e'" onclick="launchApp('akiya_compass.html')">
+      AKIYA COMPASSを開く <span class="btn-launch-arrow">→</span>
+    </button>
+  </div>
+
+  <div id="detail-satsuki" class="app-detail">
+    <button class="detail-close" onclick="closeDetail()">✕</button>
+    <div class="detail-header">
+      <div class="detail-icon" style="background:rgba(123,64,48,.2)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="8" width="18" height="13" rx="2" stroke="#c4622a" stroke-width="1.3"/>
+          <path d="M8 8V6a4 4 0 018 0v2" stroke="#c4622a" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M12 13v3M10 14h4" stroke="#c4622a" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="detail-name">SATSUKI GUIDE<span class="detail-en">介護施設ガイド</span></div>
+      </div>
+    </div>
+    <p class="detail-desc">地方の両親の住まい選びを徹底サポート。月額費用シミュレーター（年金との収支対比付き）、施設タイプ比較、見学チェックリスト、入居手順の7ステップガイドを一冊に収録。</p>
+    <div class="detail-features">
+      <span class="feature-tag">月額費用試算</span>
+      <span class="feature-tag">年金との収支対比</span>
+      <span class="feature-tag">施設タイプ比較</span>
+      <span class="feature-tag">見学チェックリスト</span>
+      <span class="feature-tag">入居7ステップ</span>
+      <span class="feature-tag">相談窓口案内</span>
+    </div>
+    <button class="btn-launch" style="border-color:#c4622a;color:#c4622a" onmouseover="this.style.background='#c4622a';this.style.color='#0e0d0b'" onmouseout="this.style.background='transparent';this.style.color='#c4622a'" onclick="launchApp('kaigo_link.html')">
+      KAIGO LINKを開く <span class="btn-launch-arrow">→</span>
+    </button>
+  </div>
+
+</div><!-- /hero -->
+
+<!-- コンセプト -->
+<div class="concept-section">
+  <p>数字が見えると、未来が変わる。<br><em>知った日から、人生は再設計される。</em></p>
+</div>
+
+<!-- 特徴 -->
+<div class="features-section" style="padding-top:3rem">
+  <div class="section-title">THIS PLATFORM</div>
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-num">01</div>
+      <div class="feature-title">お金を可視化する</div>
+      <div class="feature-desc">年金手取り・生涯受給額・資産推移を<br>リアルな数字でシミュレーション</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-num">02</div>
+      <div class="feature-title">実家問題を整理する</div>
+      <div class="feature-desc">解体費用・固定資産税・リスクスコアで<br>「どうすべきか」を判断</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-num">03</div>
+      <div class="feature-title">両親の住まいを選ぶ</div>
+      <div class="feature-desc">費用試算・施設比較・見学ガイドで<br>最適な介護施設を見つける</div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">LIFE COMPASS</div>
+  <div class="footer-links">
+    <span class="footer-link">プライバシーポリシー</span>
+    <span class="footer-link">利用規約</span>
+    <span class="footer-link">お問い合わせ</span>
+  </div>
+  <div class="footer-copy">© 2025 LIFE COMPASS　本サービスは概算シミュレーターです。</div>
+</footer>
+
+<script>
+let current=null;
+
+function openApp(id){
+  // 丸カードクリックで直接対応アプリに遷移
+  const links = {
+    pensign: 'nenkin_pro.html',
+    akiya:   'akiya_compass.html',
+    satsuki: 'kaigo_link.html'
+  };
+  if(links[id]){
+    window.location.href = links[id];
+  }
+}
+
+function closeDetail(){
+  document.querySelectorAll('.app-detail').forEach(d=>d.classList.remove('active'));
+  current=null;
+}
+
+function launchApp(filename){
+  window.location.href = filename;
+}
+</script>
+</body>
+</html>

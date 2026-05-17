@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PENSIGN｜年金・生活費シミュレーター</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=DM+Mono:wght@300;400&family=Shippori+Mincho:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root {
+  --ink: #1a1714;
+  --ink2: #3d3830;
+  --ink3: #7a7268;
+  --paper: #f5f0e8;
+  --paper2: #ede8dc;
+  --paper3: #e3ddd0;
+  --gold: #b8963e;
+  --gold2: #d4af6a;
+  --gold-pale: #f5ecd4;
+  --red: #8b2f2f;
+  --green: #2a6b4f;
+  --border: rgba(26,23,20,0.12);
+  --shadow: 0 2px 16px rgba(26,23,20,0.10);
+  --shadow-lg: 0 8px 40px rgba(26,23,20,0.16);
+  --radius: 2px;
+  --serif: 'Shippori Mincho', 'Noto Serif JP', serif;
+  --mono: 'DM Mono', monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:14px;line-height:1.7;min-height:100vh}
+
+/* ─── 数値ロック（購入前：白文字で数値を不可視化）─── */
+.num-locked{
+  filter: blur(5px);
+  user-select: none;
+  cursor: default;
+  pointer-events: none;
+  border-radius: 3px;
+}
+.stripe-overlay{position:fixed;inset:0;background:rgba(26,23,20,.75);z-index:200;display:none;align-items:center;justify-content:center;padding:1.5rem}
+.stripe-overlay.open{display:flex}
+.stripe-modal{background:var(--paper);border-radius:4px;padding:2rem;max-width:440px;width:100%;position:relative}
+.stripe-modal-title{font-family:var(--serif);font-size:18px;font-weight:600;margin-bottom:.25rem;letter-spacing:.06em}
+.stripe-modal-sub{font-size:11px;color:var(--ink3);margin-bottom:1.5rem;letter-spacing:.04em}
+.stripe-price-box{display:flex;align-items:center;justify-content:space-between;background:var(--gold-pale);border:1px solid var(--gold);border-radius:2px;padding:.875rem 1rem;margin-bottom:1.25rem}
+.stripe-price-label{font-size:12px;color:var(--ink2)}
+.stripe-price-amount{font-family:var(--mono);font-size:22px;color:var(--gold);font-weight:400}
+.stripe-field{margin-bottom:.875rem}
+.stripe-field label{display:block;font-size:11px;color:var(--ink3);margin-bottom:4px;letter-spacing:.04em}
+.stripe-field input{width:100%;padding:9px 12px;font-size:13px;font-family:var(--mono);border:1px solid var(--border);border-radius:2px;background:white;color:var(--ink)}
+.stripe-field input:focus{outline:none;border-color:var(--gold)}
+#stripe-card-element{padding:10px 12px;border:1px solid var(--border);border-radius:2px;background:white;min-height:40px}
+#stripe-card-element.focused{border-color:var(--gold)}
+.stripe-error{font-size:11px;color:var(--red);margin-top:.5rem;min-height:16px}
+.btn-stripe-pay{display:block;width:100%;padding:13px;font-family:var(--serif);font-size:13px;letter-spacing:.15em;font-weight:600;background:var(--gold);color:#1a1714;border:none;border-radius:2px;cursor:pointer;transition:.2s;margin-top:1rem}
+.btn-stripe-pay:hover{background:var(--gold2)}
+.btn-stripe-pay:disabled{opacity:.6;cursor:not-allowed}
+.stripe-close{position:absolute;top:.875rem;right:.875rem;background:none;border:none;font-size:18px;color:var(--ink3);cursor:pointer;font-family:var(--mono);padding:4px 8px;border-radius:2px}
+.stripe-close:hover{color:var(--ink);background:var(--paper2)}
+.stripe-note{font-size:10px;color:var(--ink3);text-align:center;margin-top:.75rem;line-height:1.7}
+.stripe-logos{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:.5rem;opacity:.5}
+.btn-pay-trigger{font-family:var(--serif);font-size:12px;letter-spacing:.12em;padding:10px 22px;background:var(--gold);color:#1a1714;border:1px solid var(--gold);border-radius:2px;cursor:pointer;transition:.2s;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.btn-pay-trigger:hover{background:var(--gold2)}
+header{background:#1a1714;color:var(--paper);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;border-bottom:1px solid #b8963e}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:36px;height:36px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--gold);font-family:var(--serif);font-weight:600}
+.logo-text{font-size:15px;font-weight:600;letter-spacing:.1em;color:var(--paper)}
+.logo-sub{font-size:10px;color:var(--gold2);letter-spacing:.2em;font-weight:300;display:block;margin-top:-2px}
+.header-actions{display:flex;gap:8px;align-items:center}
+.btn-header{font-family:var(--serif);font-size:11px;letter-spacing:.12em;padding:7px 16px;border:1px solid var(--gold);color:var(--gold);background:transparent;cursor:pointer;border-radius:var(--radius);transition:.2s}
+.btn-header:hover{background:var(--gold);color:var(--ink)}
+.btn-header.solid{background:var(--gold);color:var(--ink)}
+.btn-header.solid:hover{background:var(--gold2)}
+
+/* ─── HERO ─── */
+.hero{background:#1a1714;color:var(--paper);padding:4rem 2rem 3rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%, rgba(184,150,62,.15) 0%, transparent 60%), radial-gradient(ellipse at 70% 50%, rgba(184,150,62,.08) 0%, transparent 60%)}
+.hero-label{font-size:10px;letter-spacing:.3em;color:var(--gold2);margin-bottom:1rem;font-weight:300}
+.hero h1{font-size:clamp(24px,4vw,40px);font-weight:800;line-height:1.3;margin-bottom:1rem;letter-spacing:.05em}
+.hero h1 em{color:var(--gold2);font-style:normal}
+.hero p{font-size:13px;color:rgba(245,240,232,.65);max-width:480px;margin:0 auto 1.5rem;font-weight:300;line-height:1.9}
+.hero-divider{width:48px;height:1px;background:var(--gold);margin:0 auto 1.5rem}
+
+/* ─── LAYOUT ─── */
+.container{max-width:900px;margin:0 auto;padding:2rem 1.5rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+
+/* ─── CARD ─── */
+.card{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.25rem;position:relative}
+.card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--gold);border-radius:2px 0 0 2px}
+.card-title{font-size:10px;letter-spacing:.25em;color:var(--gold);font-weight:600;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.card-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ─── FORM ─── */
+.field{margin-bottom:0}
+.field label{display:block;font-size:11px;color:var(--ink3);margin-bottom:4px;letter-spacing:.05em}
+.field input,.field select{width:100%;padding:8px 10px;font-size:13px;font-family:var(--mono);border:1px solid var(--border);border-radius:var(--radius);background:white;color:var(--ink);transition:.15s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,150,62,.1)}
+
+/* ─── TEDORI BOX ─── */
+.tedori-wrap{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-top:.75rem}
+.tedori-head{display:grid;grid-template-columns:1fr 90px 90px;background:var(--paper2);padding:6px 12px;font-size:10px;letter-spacing:.1em;color:var(--ink3)}
+.tedori-row{display:grid;grid-template-columns:1fr 90px 90px;padding:7px 12px;font-size:12px;border-top:1px solid var(--border);align-items:center}
+.tedori-row.section-head{background:var(--paper2);padding:4px 12px;font-size:10px;color:var(--ink3);letter-spacing:.1em}
+.tedori-row input[type=number]{width:80px;padding:3px 6px;font-size:12px;font-family:var(--mono);border:1px solid var(--border);border-radius:var(--radius);background:white;text-align:right}
+.tedori-row.total{font-weight:600;background:var(--paper2)}
+.tedori-row.net{background:#1a1714;color:#f5f0e8;font-weight:600}
+.net-val{color:var(--gold2);font-size:15px;font-family:var(--mono)}
+
+/* ─── EVENT TABLE ─── */
+.ev-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:.5rem}
+.ev-table th{text-align:left;padding:6px 8px;font-size:10px;letter-spacing:.1em;color:var(--ink3);border-bottom:1px solid var(--border);font-weight:400}
+.ev-table td{padding:5px 6px;border-bottom:1px solid rgba(26,23,20,.06);vertical-align:middle}
+.ev-table input[type=text],.ev-table input[type=number]{width:100%;padding:4px 6px;font-size:12px;font-family:var(--mono);border:1px solid var(--border);border-radius:var(--radius);background:white}
+.btn-del{background:none;border:1px solid var(--border);border-radius:var(--radius);padding:2px 8px;font-size:10px;color:var(--ink3);cursor:pointer;font-family:var(--serif);letter-spacing:.05em}
+.btn-del:hover{border-color:var(--red);color:var(--red)}
+.btn-add{font-family:var(--serif);font-size:11px;letter-spacing:.1em;padding:6px 14px;border:1px dashed var(--gold);color:var(--gold);background:transparent;cursor:pointer;border-radius:var(--radius);margin-top:.5rem;transition:.2s}
+.btn-add:hover{background:var(--gold-pale)}
+
+/* ─── SUBTOTAL ─── */
+.sub{font-size:11px;color:var(--ink3);margin-top:.5rem;padding:5px 10px;background:var(--paper2);border-radius:var(--radius);font-family:var(--mono)}
+.sub strong{color:var(--ink2);font-weight:600}
+
+/* ─── RUN BUTTON ─── */
+.btn-run{display:block;width:100%;padding:14px;font-family:var(--serif);font-size:13px;letter-spacing:.2em;font-weight:600;background:#1a1714;color:var(--gold2);border:1px solid var(--gold);cursor:pointer;border-radius:var(--radius);transition:.2s;margin-top:1rem}
+.btn-run:hover{background:var(--gold);color:#1a1714}
+
+/* ─── RESULTS ─── */
+#results{display:none}
+.results-divider{text-align:center;padding:2rem 0 1rem;font-size:10px;letter-spacing:.3em;color:var(--gold);position:relative}
+.results-divider::before,.results-divider::after{content:'';position:absolute;top:50%;width:30%;height:1px;background:linear-gradient(to right,transparent,var(--gold))}
+.results-divider::before{left:5%}
+.results-divider::after{right:5%;transform:scaleX(-1)}
+
+/* ─── KPI CARDS ─── */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.25rem}
+.kpi{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;text-align:center}
+.kpi-label{font-size:9px;letter-spacing:.2em;color:var(--ink3);margin-bottom:.5rem}
+.kpi-value{font-size:20px;font-family:var(--mono);font-weight:400;color:var(--ink)}
+.kpi.ok .kpi-value{color:var(--green)}
+.kpi.warn .kpi-value{color:var(--gold)}
+.kpi.bad .kpi-value{color:var(--red)}
+.kpi-sub{font-size:10px;color:var(--ink3);margin-top:2px;font-family:var(--mono)}
+
+/* ─── CHART ─── */
+.chart-wrap{position:relative;width:100%;height:300px}
+
+/* ─── RESULT TABLE ─── */
+.res-table{width:100%;border-collapse:collapse;font-size:12px}
+.res-table th{text-align:right;padding:7px 10px;font-size:10px;letter-spacing:.1em;color:var(--ink3);border-bottom:1px solid var(--border);font-weight:400}
+.res-table th:first-child{text-align:left}
+.res-table td{text-align:right;padding:7px 10px;border-bottom:1px solid rgba(26,23,20,.06);font-family:var(--mono);font-size:12px}
+.res-table td:first-child{text-align:left;font-family:var(--serif);color:var(--ink2)}
+.res-table tr:last-child td{border-bottom:none}
+
+/* ─── BADGE ─── */
+.badge{display:inline-block;font-size:10px;font-family:var(--mono);padding:2px 8px;border-radius:20px;font-weight:400}
+.badge.green{background:#e8f4ee;color:var(--green)}
+.badge.red{background:#f5eaea;color:var(--red)}
+.badge.gold{background:var(--gold-pale);color:#7a6020}
+.badge.blue{background:#eaf0f8;color:#1f4e8c}
+
+/* ─── DISCLAIMER ─── */
+.disclaimer{background:var(--paper2);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-top:1.5rem;font-size:11px;color:var(--ink3);line-height:1.8}
+.disclaimer strong{color:var(--ink2);display:block;margin-bottom:.5rem;font-size:12px;letter-spacing:.05em}
+
+/* ─── CTA ─── */
+.cta-section{background:#1a1714;color:var(--paper);padding:3rem 2rem;text-align:center;margin-top:2rem}
+.cta-section h2{font-size:20px;font-weight:600;margin-bottom:.75rem;letter-spacing:.1em}
+.cta-section p{font-size:12px;color:rgba(245,240,232,.6);margin-bottom:1.5rem;font-weight:300;line-height:1.9}
+.cta-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-cta{font-family:var(--serif);font-size:12px;letter-spacing:.15em;padding:12px 28px;border-radius:var(--radius);cursor:pointer;transition:.2s}
+.btn-cta.primary{background:var(--gold);color:#1a1714;border:1px solid var(--gold);font-weight:600}
+.btn-cta.primary:hover{background:var(--gold2)}
+.btn-cta.secondary{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.btn-cta.secondary:hover{background:rgba(184,150,62,.1)}
+
+/* ─── SHARE ─── */
+.share-bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.btn-share{font-family:var(--serif);font-size:10px;letter-spacing:.1em;padding:6px 14px;border:1px solid var(--border);border-radius:20px;cursor:pointer;background:white;color:var(--ink2);transition:.15s}
+.btn-share:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ─── FOOTER ─── */
+footer{background:#3d3830;color:rgba(245,240,232,.4);text-align:center;padding:1.5rem;font-size:10px;letter-spacing:.1em;line-height:2}
+
+/* ─── PRINT ─── */
+.print-btn{font-family:var(--serif);font-size:11px;letter-spacing:.1em;padding:7px 16px;border:1px solid var(--border);color:var(--ink3);background:white;cursor:pointer;border-radius:var(--radius);display:flex;align-items:center;gap:6px}
+.print-btn:hover{border-color:var(--gold);color:var(--gold)}
+.results-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem}
+.results-title{font-size:10px;letter-spacing:.3em;color:var(--gold)}
+
+/* ─── TOGGLE ─── */
+.toggle-row{display:flex;align-items:center;gap:8px;margin-bottom:.75rem}
+.btn-toggle{font-family:var(--serif);font-size:10px;letter-spacing:.08em;padding:3px 10px;border:1px solid var(--border);border-radius:20px;background:transparent;color:var(--ink3);cursor:pointer;transition:.15s}
+.btn-toggle:hover{border-color:var(--gold);color:var(--gold)}
+.note-small{font-size:10px;color:var(--ink3);letter-spacing:.03em}
+
+/* ─── RESET / CLEAR BUTTONS ─── */
+.btn-reset{font-family:var(--serif);font-size:10px;letter-spacing:.08em;padding:3px 10px;border:1px solid var(--border);border-radius:20px;background:transparent;color:var(--ink3);cursor:pointer;transition:.15s;margin-left:auto}
+.btn-reset:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-pale)}
+.btn-clear{font-family:var(--serif);font-size:12px;letter-spacing:.1em;padding:14px 20px;border:1px solid var(--border);border-radius:var(--radius);background:transparent;color:var(--ink3);cursor:pointer;transition:.15s;white-space:nowrap}
+.btn-clear:hover{border-color:var(--red);color:var(--red);background:#fdf5f5}
+
+@media print{
+  header,.hero,.cta-section,footer,.btn-run,.btn-cta,.btn-share,.print-btn,.btn-add,.btn-del,.btn-header,.btn-toggle{display:none!important}
+  body{background:white;color:black}
+  .card,.kpi{border:1px solid #ccc;box-shadow:none}
+  #results{display:block!important}
+}
+@media(max-width:640px){
+  .grid2,.grid3,.kpi-grid{grid-template-columns:1fr}
+  .header-actions .btn-header:not(.solid){display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo" onclick="document.body.scrollTop=0;document.documentElement.scrollTop=0;" style="cursor:pointer">
+    <div class="logo-mark" style="border-color:#d4af6a;color:#d4af6a;font-size:13px;letter-spacing:.05em">PS</div>
+    <div>
+      <span class="logo-text">PENSIGN</span>
+      <span class="logo-sub">ペンサイン ｜ PENSION REDESIGN</span>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn-header" onclick="window.location.href='life_compass.html'" style="display:inline-flex;align-items:center;gap:5px">⌂ ホーム</button>
+    <button class="btn-header" onclick="window.print()">🖨 印刷・PDF</button>
+    <button class="btn-header solid" onclick="scrollToContact()">無料相談する</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">PENSIGN — PENSION REDESIGN SIMULATOR</div>
+  <h1>数字が見えると、<em>未来が変わる。</em></h1>
+  <div class="hero-divider"></div>
+  <p>知った日から、人生は再設計される。<br>年金・手取り・生活費・資産推移を、あなただけの数字で可視化します。</p>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- 基本情報 -->
+  <div class="card">
+    <div class="card-title">基本情報
+      <button class="btn-reset" onclick="resetAll()" title="すべての入力値を初期値に戻す">↺ すべてリセット</button>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>現在の年齢</label><input type="number" id="age" value="45" min="20" max="75"></div>
+      <div class="field"><label>退職予定年齢</label><input type="number" id="retireAge" value="65" min="50" max="80" oninput="updateTedori()"></div>
+    </div>
+    <div class="grid2" style="margin-top:.75rem">
+      <div class="field"><label>想定寿命</label><input type="number" id="lifeAge" value="90" min="65" max="110" oninput="updateTedori()"></div>
+      <div class="field"><label>加入種別</label>
+        <select id="nenkinType" onchange="updateTedori()">
+          <option value="both">会社員（厚生年金）</option>
+          <option value="kiso">自営業（国民年金のみ）</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- 年金・収入 -->
+  <div class="card">
+    <div class="card-title">年金・収入と手取り計算</div>
+    <div class="grid3">
+      <div class="field"><label>老齢基礎年金・65歳時（月・万円）</label><input type="number" id="kiso" value="6.5" step="0.1" oninput="updateJukyu()"></div>
+      <div class="field"><label>老齢厚生年金・65歳時（月・万円）</label><input type="number" id="kosei" value="10" step="0.1" oninput="updateJukyu()"></div>
+      <div class="field"><label>その他収入（月・万円）</label><input type="number" id="otherIncome" value="0" step="0.1" oninput="updateTedori()"></div>
+    </div>
+
+    <!-- 繰上げ・繰下げ受給 -->
+    <div style="margin-top:1.25rem;margin-bottom:.75rem">
+      <div style="font-size:11px;letter-spacing:.1em;color:var(--ink2);margin-bottom:.5rem;display:flex;align-items:center;gap:8px">
+        年金受給開始時期
+        <span style="font-size:10px;color:var(--ink3);font-weight:300">60〜75歳で選択可（標準：65歳）</span>
+      </div>
+      <!-- スライダー -->
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:.5rem">
+        <span style="font-size:11px;color:var(--red);font-family:var(--mono);min-width:32px">60歳</span>
+        <input type="range" id="jukyuAge" min="60" max="75" value="65" step="1" oninput="updateJukyu()"
+          style="flex:1;accent-color:var(--gold);height:4px;cursor:pointer">
+        <span style="font-size:11px;color:var(--green);font-family:var(--mono);min-width:32px;text-align:right">75歳</span>
+      </div>
+      <!-- 選択中の表示ボックス -->
+      <div id="jukyuBox" style="border:1px solid var(--border);border-radius:var(--radius);overflow:hidden">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;background:var(--paper2);padding:6px 12px;font-size:10px;color:var(--ink3);letter-spacing:.08em">
+          <span>受給開始年齢</span><span style="text-align:right">調整率</span><span style="text-align:right">調整後 月額</span><span style="text-align:right">調整後 年額</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;padding:8px 12px;font-size:13px;align-items:center;border-top:1px solid var(--border)">
+          <span style="font-family:var(--mono);font-weight:600" id="jk-age">65歳（標準）</span>
+          <span style="text-align:right;font-family:var(--mono)" id="jk-rate">±0%</span>
+          <span style="text-align:right;font-family:var(--mono);font-size:15px;font-weight:600" id="jk-month">—</span>
+          <span style="text-align:right;font-family:var(--mono);font-size:12px" id="jk-year">—</span>
+        </div>
+        <div style="padding:6px 12px;font-size:10px;color:var(--ink3);background:var(--paper2);border-top:1px solid var(--border);line-height:1.7" id="jk-note">
+          65歳受給は標準です。繰上げ（60〜64歳）は月0.4%減額、繰下げ（66〜75歳）は月0.7%増額が適用されます。
+        </div>
+      </div>
+      <!-- 損益分岐点 -->
+      <div class="sub" id="jk-breakeven" style="margin-top:.5rem"></div>
+    </div>
+
+    <div class="toggle-row" style="margin-top:1rem">
+      <span style="font-size:11px;letter-spacing:.08em;color:var(--ink2)">手取り試算</span>
+      <button class="btn-toggle" onclick="toggleDeduction()">控除額を手動編集</button>
+      <span class="note-small" id="autoNote">※概算自動計算（75歳未満基準）</span>
+    </div>
+
+    <div class="tedori-wrap">
+      <div class="tedori-head"><span>項目</span><span style="text-align:right">月額</span><span style="text-align:right">年額</span></div>
+      <div class="tedori-row"><span>年金総収入</span><span style="text-align:right;font-family:var(--mono)" id="td-gross-m">—</span><span style="text-align:right;font-family:var(--mono)" id="td-gross-y">—</span></div>
+      <div class="tedori-row section-head" style="grid-column:1/-1">— 控除項目 —</div>
+      <div class="tedori-row"><span style="color:var(--ink3)">所得税</span><span style="text-align:right"><input type="number" id="tax-shotoku" step="0.01" oninput="manualUpdate()"></span><span style="text-align:right;color:var(--red);font-family:var(--mono)" id="td-sy">—</span></div>
+      <div class="tedori-row"><span style="color:var(--ink3)">住民税</span><span style="text-align:right"><input type="number" id="tax-jumin" step="0.01" oninput="manualUpdate()"></span><span style="text-align:right;color:var(--red);font-family:var(--mono)" id="td-jy">—</span></div>
+      <div class="tedori-row"><span style="color:var(--ink3)">介護保険料</span><span style="text-align:right"><input type="number" id="tax-kaigo" step="0.01" oninput="manualUpdate()"></span><span style="text-align:right;color:var(--red);font-family:var(--mono)" id="td-ky">—</span></div>
+      <div class="tedori-row"><span style="color:var(--ink3)">国民健康保険料</span><span style="text-align:right"><input type="number" id="tax-kokuho" step="0.01" oninput="manualUpdate()"></span><span style="text-align:right;color:var(--red);font-family:var(--mono)" id="td-kny">—</span></div>
+      <div class="tedori-row"><span style="color:var(--ink3)">後期高齢者医療保険料</span><span style="text-align:right"><input type="number" id="tax-kouki" step="0.01" oninput="manualUpdate()"></span><span style="text-align:right;color:var(--red);font-family:var(--mono)" id="td-koy">—</span></div>
+      <div class="tedori-row total"><span>控除合計</span><span style="text-align:right;color:var(--red);font-family:var(--mono)" id="td-dm">—</span><span style="text-align:right;color:var(--red);font-family:var(--mono)" id="td-dy">—</span></div>
+      <div class="tedori-row net"><span>手取り月額</span><span class="net-val" style="text-align:right" id="td-nm">—</span><span class="net-val" style="text-align:right;font-size:12px" id="td-ny">—</span></div>
+      <div class="tedori-row" style="background:var(--gold-pale);border-top:1px solid var(--gold)">
+        <span style="font-size:11px;color:var(--ink2);font-weight:600;letter-spacing:.04em">生涯受給総額（手取り）</span>
+        <span style="text-align:right;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--gold)" id="td-lifetime-total">—</span>
+        <span style="text-align:right;font-size:10px;color:var(--ink3)" id="td-lifetime-note">—</span>
+      </div>
+    </div>
+    <div class="note-small" style="margin-top:.5rem">※公的年金等控除・基礎控除適用後の概算。自治体・報酬により異なります。</div>
+
+    <div style="margin-top:1.25rem;margin-bottom:.5rem;font-size:11px;letter-spacing:.08em">65〜75歳の追加収入（就労・副業など）</div>
+    <div class="grid3">
+      <div class="field"><label>月額（万円）</label><input type="number" id="extraIncome" value="5" step="0.1" oninput="updateExtraSub()"></div>
+      <div class="field"><label>開始年齢</label><input type="number" id="extraStart" value="65" min="60" max="75" oninput="updateExtraSub()"></div>
+      <div class="field"><label>終了年齢</label><input type="number" id="extraEnd" value="75" min="60" max="80" oninput="updateExtraSub()"></div>
+    </div>
+    <div class="sub" id="extraSub"></div>
+  </div>
+
+  <!-- 生活費 -->
+  <div class="card">
+    <div class="card-title">老後の生活費（月額・万円）</div>
+    <div class="grid3">
+      <div class="field"><label>家賃・住居費</label><input type="number" id="rent" value="6" step="0.5" oninput="updateExpSub()"></div>
+      <div class="field"><label>食費</label><input type="number" id="food" value="6" step="0.5" oninput="updateExpSub()"></div>
+      <div class="field"><label>水道・光熱費</label><input type="number" id="utility" value="2" step="0.5" oninput="updateExpSub()"></div>
+    </div>
+    <div class="grid3" style="margin-top:.75rem">
+      <div class="field"><label>医療・介護費</label><input type="number" id="medical" value="3" step="0.5" oninput="updateExpSub()"></div>
+      <div class="field"><label>嗜好品（酒・煙草など）</label><input type="number" id="taste" value="1" step="0.5" oninput="updateExpSub()"></div>
+      <div class="field"><label>娯楽・旅行費</label><input type="number" id="leisure" value="2" step="0.5" oninput="updateExpSub()"></div>
+    </div>
+    <div class="grid2" style="margin-top:.75rem">
+      <div class="field"><label>その他</label><input type="number" id="other" value="2" step="0.5" oninput="updateExpSub()"></div>
+      <div></div>
+    </div>
+    <div class="sub" id="expSub"></div>
+
+    <!-- イベント支出 -->
+    <div style="margin-top:1.25rem">
+      <div style="font-size:11px;letter-spacing:.08em;color:var(--ink2);margin-bottom:.5rem">年1回のイベント支出
+        <span class="note-small" style="margin-left:8px">旅行・帰省・冠婚葬祭・家電買替など</span>
+      </div>
+      <table class="ev-table">
+        <thead><tr>
+          <th style="width:30%">イベント名</th>
+          <th style="width:16%;text-align:right">金額（万円/年）</th>
+          <th style="width:14%;text-align:right">開始年齢</th>
+          <th style="width:14%;text-align:right">終了年齢</th>
+          <th style="width:20%;text-align:right">小計（生涯）</th>
+          <th style="width:36px"></th>
+        </tr></thead>
+        <tbody id="evBody"></tbody>
+      </table>
+      <button class="btn-add" onclick="addEvent()">＋ イベントを追加</button>
+      <div class="sub" id="evSub" style="margin-top:.5rem"></div>
+    </div>
+  </div>
+
+  <!-- 資産・運用 -->
+  <div class="card">
+    <div class="card-title">資産・運用条件</div>
+    <div class="grid3">
+      <div class="field"><label>退職時の金融資産（万円）</label><input type="number" id="asset" value="2000" step="100"></div>
+      <div class="field"><label>運用利回り（年率 %）</label><input type="number" id="rate" value="2" step="0.1"></div>
+      <div class="field"><label>インフレ率（年率 %）</label><input type="number" id="inflation" value="1.5" step="0.1"></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:1rem">
+      <button class="btn-run" style="margin-top:0;flex:1" id="btn-sim-run" onclick="checkAndRun()">💳 300円で購入してシミュレーションを実行する</button>
+      <button class="btn-clear" onclick="clearResults()" title="結果をクリア">✕ クリア</button>
+    </div>
+    <div id="paid-badge" style="display:none;text-align:center;margin-top:.5rem;font-size:11px;color:var(--green);letter-spacing:.06em">✓ 購入済み — 何度でも再実行できます</div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results">
+    <div class="results-divider">シミュレーション結果</div>
+
+    <div class="results-header">
+      <div class="results-title">SIMULATION RESULTS</div>
+      <div style="display:flex;gap:8px">
+        <button class="print-btn" onclick="window.print()">🖨 印刷・PDF保存</button>
+      </div>
+    </div>
+
+    <!-- KPI -->
+    <div class="kpi-grid">
+      <div class="kpi" id="kpi1"><div class="kpi-label">手取り収入（月）</div><div class="kpi-value" id="v1">—</div></div>
+      <div class="kpi" id="kpi2"><div class="kpi-label">生活費合計（月）</div><div class="kpi-value" id="v2">—</div></div>
+      <div class="kpi" id="kpi3"><div class="kpi-label">月間収支</div><div class="kpi-value" id="v3">—</div></div>
+      <div class="kpi" id="kpi4"><div class="kpi-label">資産枯渇予測</div><div class="kpi-value" id="v4">—</div><div class="kpi-sub" id="v4sub"></div></div>
+    </div>
+
+    <!-- グラフ -->
+    <div class="card">
+      <div class="card-title">資産推移グラフ</div>
+      <div class="chart-wrap"><canvas id="chart"></canvas></div>
+      <div class="note-small" id="chartNote" style="margin-top:.75rem"></div>
+    </div>
+
+    <!-- 収支表 -->
+    <div class="card">
+      <div class="card-title">年別収支表（5年ごと）</div>
+      <div style="overflow-x:auto"><table class="res-table" id="resTable"></table></div>
+    </div>
+
+    <!-- SNSシェア -->
+    <div style="text-align:center;margin:1.5rem 0">
+      <div class="note-small" style="margin-bottom:.75rem">このシミュレーション結果をシェアする</div>
+      <div class="share-bar">
+        <button class="btn-share" onclick="shareTwitter()">𝕏 Twitterでシェア</button>
+        <button class="btn-share" onclick="shareLine()">LINE でシェア</button>
+        <button class="btn-share" onclick="shareFacebook()">Facebook でシェア</button>
+        <button class="btn-share" onclick="copyUrl()">🔗 URLをコピー</button>
+      </div>
+    </div>
+
+    <!-- 免責事項 -->
+    <div class="disclaimer">
+      <strong>■ 免責事項・ご注意</strong>
+      本シミュレーターは一般的な公式・全国平均値を用いた概算ツールです。実際の年金受給額・税額・保険料はお住まいの地域、収入状況、加入期間等により大きく異なります。本ツールの計算結果は情報提供を目的としており、投資・税務・法律上のアドバイスを構成するものではありません。具体的なご相談はファイナンシャルプランナー・税理士・年金事務所等の専門家にお問い合わせください。<br><br>
+      <strong>■ 利用規約</strong>
+      本サービスは個人・法人を問わず無償でご利用いただけます。計算結果に基づく判断・行動により生じた損害について、当社は一切の責任を負いません。本ツールの計算ロジック・デザインの無断転載・再配布はご遠慮ください。
+    </div>
+  </div>
+</div><!-- /container -->
+
+<!-- CTA -->
+<div class="cta-section" id="contact">
+  <div style="font-size:10px;letter-spacing:.3em;color:var(--gold2);margin-bottom:1rem">CONSULTATION</div>
+  <h2>もっと詳しく知りたい方へ</h2>
+  <p>シミュレーション結果をもとに、専門のファイナンシャルプランナーが<br>老後設計の個別プランをご提案します。無料相談受付中。</p>
+  <div class="cta-buttons">
+    <button class="btn-cta primary" onclick="checkAndRun()">💳 300円でシミュレーションを実行する</button>
+    <button class="btn-cta secondary" onclick="alert('無料相談フォームに遷移します（実装予定）')">無料相談を予約する</button>
+  </div>
+  <div style="font-size:10px;color:rgba(245,240,232,.35);margin-top:1.5rem;letter-spacing:.1em">相談料・資料費用は一切無料です。しつこい営業は行いません。</div>
+</div>
+
+<footer>
+  © 2025 PENSIGN　｜　<a href="#" style="color:inherit">プライバシーポリシー</a>　｜　<a href="#" style="color:inherit">お問い合わせ</a>　｜　本サービスは概算シミュレーターです。実際の数値は専門家にご相談ください。
+</footer>
+
+<!-- ══ Stripe 決済モーダル ══ -->
+<div class="stripe-overlay" id="stripe-overlay">
+  <div class="stripe-modal">
+    <button class="stripe-close" onclick="closeStripeModal()">✕</button>
+    <div class="stripe-modal-title" id="stripe-modal-title">お支払い</div>
+    <div class="stripe-modal-sub">300円でシミュレーションを実行できます。購入後は何度でも再実行可能。</div>
+    <div class="stripe-price-box">
+      <span class="stripe-price-label" id="stripe-product-name">商品名</span>
+      <span class="stripe-price-amount">¥<span id="stripe-price-display">0</span></span>
+    </div>
+    <div class="stripe-field">
+      <label>メールアドレス</label>
+      <input type="email" id="stripe-email" placeholder="your@email.com">
+    </div>
+    <div class="stripe-field">
+      <label>カード情報</label>
+      <div id="stripe-card-element"></div>
+    </div>
+    <div class="stripe-error" id="stripe-error"></div>
+    <button class="btn-stripe-pay" id="btn-stripe-pay" onclick="handleStripePayment()">
+      💳 安全に支払う
+    </button>
+    <div class="stripe-note">
+      SSL暗号化通信で保護されています。カード情報はStripe社のサーバーで安全に処理され、当サービスには保存されません。
+    </div>
+    <div class="stripe-logos">
+      <span style="font-size:10px;letter-spacing:.08em;color:var(--ink3)">Powered by</span>
+      <span style="font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--ink3)">Stripe</span>
+      <span style="font-size:10px;color:var(--ink3)">| VISA | Mastercard | JCB | AMEX</span>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   Stripe 決済共通モジュール
+   ──────────────────────────────────────
+   ★ 本番運用前に以下を設定してください：
+   1. STRIPE_PUBLISHABLE_KEY を Stripe ダッシュボードの
+      「開発者 > APIキー > 公開可能キー」で取得し差し替え
+   2. PRICE_IDS の各商品IDを Stripe ダッシュボードの
+      「製品カタログ」で作成した Price ID に差し替え
+   3. サーバーサイド（Node.js/PHP等）で
+      Payment Intent を作成する処理が別途必要です
+══════════════════════════════════════════ */
+
+const STRIPE_PUBLISHABLE_KEY = 'pk_live_YOUR_PUBLISHABLE_KEY_HERE';
+
+const PRICE_IDS = {
+  pensign_first:  'price_YOUR_PENSIGN_FIRST_PRICE_ID',   // 初回 300円
+  pensign_rerun:  'price_YOUR_PENSIGN_RERUN_PRICE_ID',   // 2回目以降 150円
+};
+
+let stripeInstance = null;
+let cardElement = null;
+let currentProductId = null;
+let currentAmount = 0;
+
+// 購入状態管理
+let hasPurchased = false;
+let runCount = 0;
+
+/* 実行ボタンクリック時：初回300円・次回以降150円 */
+function checkAndRun(){
+  if(runCount === 0){
+    openStripeModal('pensign_first','年金シミュレーション実行（初回）','300');
+  } else {
+    openStripeModal('pensign_rerun','年金シミュレーション再実行','150');
+  }
+}
+
+function loadStripe(callback){
+  if(window.Stripe){ callback(); return; }
+  const s = document.createElement('script');
+  s.src = 'https://js.stripe.com/v3/';
+  s.onload = callback;
+  document.head.appendChild(s);
+}
+
+function openStripeModal(productId, productName, amount){
+  currentProductId = productId;
+  currentAmount = parseInt(amount);
+  document.getElementById('stripe-modal-title').textContent = productName;
+  document.getElementById('stripe-product-name').textContent = productName;
+  document.getElementById('stripe-price-display').textContent = parseInt(amount).toLocaleString();
+  document.getElementById('stripe-error').textContent = '';
+  document.getElementById('stripe-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  loadStripe(()=>{
+    if(!stripeInstance){
+      stripeInstance = Stripe(STRIPE_PUBLISHABLE_KEY);
+      const elements = stripeInstance.elements();
+      cardElement = elements.create('card',{
+        style:{
+          base:{
+            fontSize:'14px',
+            fontFamily:"'DM Mono', monospace",
+            color:'#1a1714',
+            '::placeholder':{color:'#9a9488'}
+          }
+        },
+        hidePostalCode: true
+      });
+      cardElement.mount('#stripe-card-element');
+      cardElement.on('focus',()=>document.getElementById('stripe-card-element').classList.add('focused'));
+      cardElement.on('blur',()=>document.getElementById('stripe-card-element').classList.remove('focused'));
+      cardElement.on('change',e=>{
+        document.getElementById('stripe-error').textContent = e.error ? e.error.message : '';
+      });
+    }
+  });
+}
+
+function closeStripeModal(){
+  document.getElementById('stripe-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('stripe-overlay').addEventListener('click',function(e){
+  if(e.target===this) closeStripeModal();
+});
+
+// 購入前にロックする数値要素のIDリスト
+const LOCKED_IDS = [
+  'v1','v2','v3','v4','v4sub',
+  'jk-age','jk-rate','jk-month','jk-year',
+  'td-gross-m','td-gross-y',
+  'td-sy','td-jy','td-ky','td-kny','td-koy',
+  'td-dm','td-dy',
+  'td-nm','td-ny',
+  'td-lifetime-total','td-lifetime-note',
+  'extraSub',
+  'expSub','evSub'
+];
+
+/* 数値を白文字（不可視）にする */
+function applyLock(){
+  LOCKED_IDS.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.classList.add('num-locked');
+  });
+  // イベント行の小計セル（動的生成）も対象
+  document.querySelectorAll('[id^="esub-"]').forEach(el=>{
+    el.classList.add('num-locked');
+  });
+}
+
+/* ロック解除 */
+function removeLock(){
+  LOCKED_IDS.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.classList.remove('num-locked');
+  });
+  document.querySelectorAll('[id^="esub-"]').forEach(el=>{
+    el.classList.remove('num-locked');
+  });
+}
+
+/* 決済完了後の処理 */
+function onPaymentSuccess(){
+  closeStripeModal();
+  hasPurchased = true;
+  runCount++;
+  // 初回のみロック解除
+  if(runCount === 1){ removeLock(); }
+  // ボタン・バッジ更新
+  updateRunButton();
+  // 即シミュレーション実行
+  setTimeout(()=>{ calc(); }, 300);
+}
+
+/* ボタン表示を実行回数に応じて更新 */
+function updateRunButton(){
+  const btn = document.getElementById('btn-sim-run');
+  const badge = document.getElementById('paid-badge');
+  if(runCount === 0){
+    btn.textContent = '💳 300円でシミュレーションを実行する';
+    btn.style.background = '';
+    btn.style.color = '';
+    badge.style.display = 'none';
+  } else {
+    btn.textContent = '💳 150円で再実行する';
+    btn.style.background = 'var(--gold)';
+    btn.style.color = '#1a1714';
+    badge.textContent = `✓ ${runCount}回実行済み — 次回の再実行は150円です`;
+    badge.style.display = 'block';
+  }
+}
+
+async function handleStripePayment(){
+  const email = document.getElementById('stripe-email').value.trim();
+  if(!email || !email.includes('@')){
+    document.getElementById('stripe-error').textContent = 'メールアドレスを正しく入力してください。';
+    return;
+  }
+  const btn = document.getElementById('btn-stripe-pay');
+  btn.disabled = true;
+  btn.textContent = '処理中...';
+  document.getElementById('stripe-error').textContent = '';
+  try {
+    /*
+     * ★ 本番実装時：
+     * const res = await fetch('/api/create-payment-intent', {
+     *   method: 'POST',
+     *   headers: {'Content-Type':'application/json'},
+     *   body: JSON.stringify({ priceId: PRICE_IDS[currentProductId], email })
+     * });
+     * const { clientSecret } = await res.json();
+     * const result = await stripeInstance.confirmCardPayment(clientSecret, {
+     *   payment_method: { card: cardElement, billing_details: { email } }
+     * });
+     * if(result.error){ throw new Error(result.error.message); }
+     * onPaymentSuccess();  // ← 決済成功後にこれを呼ぶ
+     */
+
+    // ↓ デモ用：実際のStripeキー設定後はこのalertを削除し上記コードを有効化
+    const price = runCount === 0 ? 300 : 150;
+    const confirmed = confirm(
+      `【Stripe決済 — ${price}円${runCount === 0 ? '（初回）' : '（再実行）'}】\n\n` +
+      '本番運用には以下の設定が必要です：\n\n' +
+      '① Stripeダッシュボードで公開可能キーを取得\n' +
+      '   → STRIPE_PUBLISHABLE_KEY を差し替え\n\n' +
+      '② 製品カタログで「初回：300円」「再実行：150円」を作成\n' +
+      '   → PRICE_IDS を差し替え\n\n' +
+      '③ サーバーサイドでPayment Intent作成APIを実装\n\n' +
+      `【デモ確認】OKを押すと${price}円決済完了扱いで実行されます。`
+    );
+    if(confirmed){ onPaymentSuccess(); }
+  } catch(err){
+    document.getElementById('stripe-error').textContent = 'エラーが発生しました：' + err.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '💳 安全に支払う';
+  }
+}
+</script>
+
+<script>
+let chartInst=null, manualMode=false, evId=0;
+
+const f1=v=>v.toFixed(1), f2=v=>v.toFixed(2);
+
+/* ─ 控除計算 ─ */
+function calcDed(gross){
+  const a=gross*12;
+  let ded; if(a<=130)ded=60; else if(a<=410)ded=a*.25+27.5; else if(a<=770)ded=a*.15+68.5; else if(a<=1000)ded=a*.05+145.5; else ded=195.5;
+  const taxable=Math.max(0,a-ded-48);
+  let st; if(taxable<=195)st=taxable*.05*1.021; else if(taxable<=330)st=(taxable*.10-9.75)*1.021; else st=(taxable*.20-42.75)*1.021;
+  st=Math.max(0,st)/12;
+  const jm=Math.max(0,taxable*.10+0.5)/12;
+  const kg=0.60;
+  const kn=Math.min(Math.max(0,a-ded-43)*.09+3.5,87)/12;
+  const ko=Math.min(Math.max(0,taxable*.088)+6,66)/12;
+  return{st,jm,kg,kn,ko};
+}
+
+/* ─ 繰上げ・繰下げ計算 ─ */
+function calcJukyuRate(age){
+  // 60〜64: 月0.4%減（最大24%減）, 66〜75: 月0.7%増（最大84%増）
+  if(age===65) return 0;
+  if(age<65) return (age-65)*12*0.004; // 負値
+  return (age-65)*12*0.007; // 正値
+}
+function updateJukyu(){
+  const age=+document.getElementById('jukyuAge').value;
+  const kiso=+document.getElementById('kiso').value||0;
+  const kosei=+document.getElementById('kosei').value||0;
+  const type=document.getElementById('nenkinType').value;
+  const base=(type==='both'?kiso+kosei:kiso);
+  const rate=calcJukyuRate(age);
+  const adjusted=base*(1+rate);
+
+  // ラベル
+  const isEarly=age<65, isLate=age>65;
+  document.getElementById('jk-age').textContent=
+    age+'歳'+(age===65?'（標準）':isEarly?'（繰上げ）':'（繰下げ）');
+  document.getElementById('jk-age').style.color=
+    age===65?'var(--ink)':isEarly?'var(--red)':'var(--green)';
+
+  const pct=(rate*100).toFixed(1);
+  document.getElementById('jk-rate').textContent=(rate>0?'+':'')+pct+'%';
+  document.getElementById('jk-rate').style.color=
+    rate===0?'var(--ink3)':rate>0?'var(--green)':'var(--red)';
+
+  document.getElementById('jk-month').textContent=f1(adjusted)+'万円';
+  document.getElementById('jk-month').style.color=
+    rate===0?'var(--ink)':rate>0?'var(--green)':'var(--red)';
+  document.getElementById('jk-year').textContent='年 '+f1(adjusted*12)+'万円';
+
+  // 損益分岐点の説明
+  let noteText='';
+  if(isEarly){
+    // 繰上げ：65歳時の総受給額を追いかけるまでの年数
+    const lossPerYear=(base-adjusted)*12;
+    const gainStart=65-age; // 繰上げで受給開始〜65歳までに受け取る追加受給額
+    const extraTotal=adjusted*12*(65-age);
+    // 65歳時点での累計：繰上げ組 adjusted*12*(65-age)、標準組 0
+    // 以降毎年 (base-adjusted)*12 の差が縮小→標準が逆転する年数
+    const breakYears=Math.ceil(extraTotal/(base-adjusted)/12);
+    const breakAge=65+breakYears;
+    noteText=`繰上げにより65歳以降の年金は毎年 <strong>${f1(lossPerYear)}万円</strong> 少なくなります。損益分岐点は約 <strong>${breakAge}歳</strong>（${breakAge}歳以上生きると65歳受給の方が総受給額で上回ります）。`;
+  } else if(isLate){
+    const gainPerYear=(adjusted-base)*12;
+    const waitLoss=base*12*(age-65); // 待機中の機会損失
+    const breakYears=Math.ceil(waitLoss/gainPerYear);
+    const breakAge=age+breakYears;
+    noteText=`繰下げにより${age}歳以降の年金は毎年 <strong>${f1(gainPerYear)}万円</strong> 多くなります。損益分岐点は約 <strong>${breakAge}歳</strong>（${breakAge}歳以上生きると繰下げの方が総受給額で上回ります）。`;
+  } else {
+    noteText='65歳受給は標準です。繰上げ（60〜64歳）は月0.4%減額、繰下げ（66〜75歳）は月0.7%増額が適用されます。';
+  }
+  document.getElementById('jk-note').innerHTML=noteText;
+  document.getElementById('jk-breakeven').innerHTML=
+    age!==65?`調整後の受給月額：基礎年金 <strong>${f1(kiso*(1+rate))}万円</strong>`+(type==='both'?` ／ 厚生年金 <strong>${f1(kosei*(1+rate))}万円</strong>`:'')+` ／ 合計 <strong>${f1(adjusted)}万円/月</strong>`:'';
+
+  updateTedori();
+  if(!hasPurchased){ applyLock(); }
+}
+
+function getAdjustedNenkin(){
+  const age=+document.getElementById('jukyuAge').value;
+  const rate=calcJukyuRate(age);
+  const kiso=+document.getElementById('kiso').value||0;
+  const kosei=+document.getElementById('kosei').value||0;
+  const type=document.getElementById('nenkinType').value;
+  const base=(type==='both'?kiso+kosei:kiso);
+  return base*(1+rate);
+}
+
+function updateTedori(){
+  if(manualMode)return;
+  const adjusted=getAdjustedNenkin();
+  const oth=+document.getElementById('otherIncome').value||0;
+  const gross=adjusted+oth;
+  const d=calcDed(gross);
+  document.getElementById('tax-shotoku').value=f2(d.st);
+  document.getElementById('tax-jumin').value=f2(d.jm);
+  document.getElementById('tax-kaigo').value=f2(d.kg);
+  document.getElementById('tax-kokuho').value=f2(d.kn);
+  document.getElementById('tax-kouki').value=f2(d.ko);
+  renderTedori(gross);
+}
+function manualUpdate(){
+  const adjusted=getAdjustedNenkin();
+  const oth=+document.getElementById('otherIncome').value||0;
+  const gross=adjusted+oth;
+  renderTedori(gross);
+}
+function renderTedori(gross){
+  const s=+document.getElementById('tax-shotoku').value||0;
+  const j=+document.getElementById('tax-jumin').value||0;
+  const k=+document.getElementById('tax-kaigo').value||0;
+  const kn=+document.getElementById('tax-kokuho').value||0;
+  const ko=+document.getElementById('tax-kouki').value||0;
+  const ded=s+j+k+kn+ko, net=gross-ded;
+  document.getElementById('td-gross-m').textContent=f1(gross)+'万円';
+  document.getElementById('td-gross-y').textContent=f1(gross*12)+'万円';
+  document.getElementById('td-sy').textContent='▲'+f1(s*12)+'万円';
+  document.getElementById('td-jy').textContent='▲'+f1(j*12)+'万円';
+  document.getElementById('td-ky').textContent='▲'+f1(k*12)+'万円';
+  document.getElementById('td-kny').textContent='▲'+f1(kn*12)+'万円';
+  document.getElementById('td-koy').textContent='▲'+f1(ko*12)+'万円';
+  document.getElementById('td-dm').textContent='▲'+f1(ded)+'万円';
+  document.getElementById('td-dy').textContent='▲'+f1(ded*12)+'万円';
+  document.getElementById('td-nm').textContent=f1(net)+'万円';
+  document.getElementById('td-ny').textContent='年 '+f1(net*12)+'万円';
+
+  // 生涯受給総額
+  const jukyuAge=+document.getElementById('jukyuAge').value||65;
+  const lifeAge=+document.getElementById('lifeAge').value||90;
+  const receiveYears=Math.max(0, lifeAge - jukyuAge);
+  const lifetime=net*12*receiveYears;
+  document.getElementById('td-lifetime-total').textContent=Math.round(lifetime).toLocaleString()+'万円';
+  document.getElementById('td-lifetime-note').textContent=jukyuAge+'歳〜'+lifeAge+'歳（'+receiveYears+'年間）';
+  if(!hasPurchased){ applyLock(); }
+}
+function toggleDeduction(){
+  manualMode=!manualMode;
+  document.querySelector('.btn-toggle').textContent=manualMode?'自動計算に戻す':'控除額を手動編集';
+  document.getElementById('autoNote').textContent=manualMode?'※手動編集モード':'※概算自動計算（75歳未満基準）';
+  document.getElementById('autoNote').style.color=manualMode?'#b8963e':'var(--ink3)';
+  if(!manualMode)updateTedori();
+}
+function getNet(){
+  const adjusted=getAdjustedNenkin();
+  const oth=+document.getElementById('otherIncome').value||0;
+  const gross=adjusted+oth;
+  const s=+document.getElementById('tax-shotoku').value||0;
+  const j=+document.getElementById('tax-jumin').value||0;
+  const k=+document.getElementById('tax-kaigo').value||0;
+  const kn=+document.getElementById('tax-kokuho').value||0;
+  const ko=+document.getElementById('tax-kouki').value||0;
+  return gross-(s+j+k+kn+ko);
+}
+
+/* ─ 追加収入 ─ */
+function updateExtraSub(){
+  const e=+document.getElementById('extraIncome').value||0;
+  const s=+document.getElementById('extraStart').value||65;
+  const en=+document.getElementById('extraEnd').value||75;
+  const y=Math.max(0,en-s);
+  document.getElementById('extraSub').innerHTML=`${s}〜${en}歳：月 <strong>${f1(e)}万円</strong> → 年間 <strong>${f1(e*12)}万円</strong>（${y}年間 計 <strong>${f1(e*12*y)}万円</strong>）`;
+  if(!hasPurchased){ applyLock(); }
+}
+
+/* ─ 生活費 ─ */
+function updateExpSub(){
+  const ids=['rent','food','utility','medical','taste','leisure','other'];
+  const t=ids.reduce((s,id)=>s+(+document.getElementById(id).value||0),0);
+  document.getElementById('expSub').innerHTML=`月合計（固定費）：<strong>${f1(t)}万円</strong>　年間：<strong>${f1(t*12)}万円</strong>`;
+  updateEvSub();
+  if(!hasPurchased){ applyLock(); }
+}
+
+/* ─ イベント ─ */
+const defaultEvs=[
+  {name:'国内旅行',amount:20,s:65,e:75},
+  {name:'帰省・交通費',amount:10,s:65,e:85},
+  {name:'冠婚葬祭',amount:15,s:65,e:85},
+  {name:'家電・家具買替',amount:10,s:65,e:90},
+];
+function addEvent(name='',amount=10,s=65,e=80){
+  const id=evId++;
+  const tbody=document.getElementById('evBody');
+  const tr=document.createElement('tr');
+  tr.id='ev-'+id;
+  const y=Math.max(0,e-s);
+  tr.innerHTML=`
+    <td><input type="text" value="${name}" placeholder="例：国内旅行" oninput="updateEvSub()"></td>
+    <td><input type="number" value="${amount}" step="1" min="0" oninput="updateEvSub()" style="text-align:right"></td>
+    <td><input type="number" value="${s}" min="60" max="110" oninput="updateEvSub()" style="text-align:right"></td>
+    <td><input type="number" value="${e}" min="60" max="110" oninput="updateEvSub()" style="text-align:right"></td>
+    <td style="text-align:right;font-family:var(--mono);font-size:11px" id="esub-${id}">${amount*y}万円</td>
+    <td><button class="btn-del" onclick="delEv(${id})">削除</button></td>`;
+  tbody.appendChild(tr);
+  updateEvSub();
+  if(!hasPurchased){ applyLock(); }
+}
+function delEv(id){
+  const r=document.getElementById('ev-'+id);
+  if(r)r.remove();
+  updateEvSub();
+}
+function getEvRows(){
+  const rows=[];
+  document.querySelectorAll('#evBody tr').forEach(tr=>{
+    const inp=tr.querySelectorAll('input');
+    if(inp.length<4)return;
+    rows.push({name:inp[0].value||'イベント',amount:+inp[1].value||0,s:+inp[2].value||65,e:+inp[3].value||80});
+  });
+  return rows;
+}
+function updateEvSub(){
+  const rows=getEvRows();
+  const life=+document.getElementById('lifeAge').value||90;
+  const ret=+document.getElementById('retireAge').value||65;
+  // 行ごと小計
+  document.querySelectorAll('#evBody tr').forEach(tr=>{
+    const inp=tr.querySelectorAll('input');
+    if(inp.length<4)return;
+    const amt=+inp[1].value||0, s=+inp[2].value||65, e=+inp[3].value||80;
+    const y=Math.max(0,e-s);
+    const id=tr.id.replace('ev-','');
+    const el=document.getElementById('esub-'+id);
+    if(el)el.textContent=(amt*y)+'万円';
+  });
+  const total=rows.reduce((s,r)=>s+r.amount*Math.max(0,r.e-r.s),0);
+  const avg=total/Math.max(1,life-ret);
+  document.getElementById('evSub').innerHTML=`生涯合計：<strong>${total.toLocaleString()}万円</strong>　年平均換算：<strong>${f1(avg)}万円/年</strong>`;
+  if(!hasPurchased){ applyLock(); }
+}
+function getEvCostAtAge(age){
+  return getEvRows().reduce((s,r)=>s+(age>=r.s&&age<r.e?r.amount:0),0)/12;
+}
+
+/* ─ メイン計算 ─ */
+function calc(){
+  const retireAge=+document.getElementById('retireAge').value;
+  const lifeAge=+document.getElementById('lifeAge').value;
+  const extraInc=+document.getElementById('extraIncome').value||0;
+  const extraS=+document.getElementById('extraStart').value;
+  const extraE=+document.getElementById('extraEnd').value;
+  const expIds=['rent','food','utility','medical','taste','leisure','other'];
+  const monthExp=expIds.reduce((s,id)=>s+(+document.getElementById(id).value||0),0);
+  const rate=+document.getElementById('rate').value/100;
+  const infl=+document.getElementById('inflation').value/100;
+  const asset0=+document.getElementById('asset').value;
+  const net=getNet();
+
+  document.getElementById('v1').textContent=f1(net)+'万円';
+  document.getElementById('v2').textContent=f1(monthExp)+'万円';
+  const bal=net-monthExp;
+  const v3=document.getElementById('v3');
+  v3.textContent=(bal>=0?'+':'')+f1(bal)+'万円';
+  document.getElementById('kpi3').className='kpi '+(bal>=0?'ok':'warn');
+
+  const years=lifeAge-retireAge;
+  const labels=[],assets=[];
+  let cur=asset0,deplete=null;
+  for(let i=0;i<=years;i++){
+    const age=retireAge+i;
+    labels.push(age+'歳');
+    assets.push(Math.round(cur));
+    if(cur<0&&!deplete)deplete=age;
+    if(i<years){
+      const mi=net+(age>=extraS&&age<extraE?extraInc:0);
+      const ev=getEvCostAtAge(age);
+      cur=cur*(1+rate)+(mi-monthExp-ev)*12*Math.pow(1+infl,i);
+    }
+  }
+
+  const v4=document.getElementById('v4');
+  const kpi4=document.getElementById('kpi4');
+  const v4sub=document.getElementById('v4sub');
+  if(deplete){
+    v4.textContent=deplete+'歳';
+    kpi4.className='kpi bad';
+    v4sub.textContent='資産が枯渇します';
+  } else {
+    v4.textContent=lifeAge+'歳以降';
+    kpi4.className='kpi ok';
+    v4sub.textContent='資産が持続します';
+  }
+
+  document.getElementById('results').style.display='block';
+  document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
+
+  // グラフ
+  const ctx=document.getElementById('chart').getContext('2d');
+  if(chartInst)chartInst.destroy();
+  chartInst=new Chart(ctx,{
+    type:'line',
+    data:{labels,datasets:[
+      {label:'資産残高',data:assets.map(v=>Math.max(0,v)),borderColor:'#2a6b4f',backgroundColor:'rgba(42,107,79,0.08)',fill:true,tension:0.4,pointRadius:0,borderWidth:2},
+      {label:'負債',data:assets.map(v=>Math.min(0,v)),borderColor:'#8b2f2f',backgroundColor:'rgba(139,47,47,0.08)',fill:true,tension:0.4,pointRadius:0,borderWidth:2}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+Math.round(c.parsed.y).toLocaleString()+'万円'},backgroundColor:'rgba(26,23,20,0.92)',titleColor:'#d4af6a',bodyColor:'#f5f0e8',borderColor:'#b8963e',borderWidth:1}},
+      scales:{
+        y:{ticks:{callback:v=>Math.round(v).toLocaleString()+'万',font:{family:'DM Mono',size:11}},grid:{color:'rgba(26,23,20,0.06)'}},
+        x:{ticks:{autoSkip:true,maxTicksLimit:10,font:{family:'DM Mono',size:11}},grid:{display:false}}
+      }
+    }
+  });
+
+  const notes=[];
+  if(deplete)notes.push(`資産が${deplete}歳頃に枯渇する見込みです。生活費の見直しや運用の検討をお勧めします。`);
+  else notes.push(`想定寿命（${lifeAge}歳）まで資産が持続する見込みです。`);
+  notes.push(`手取りベース・インフレ率${f1(+document.getElementById('inflation').value)}% / 運用利回り${f1(+document.getElementById('rate').value)}%を考慮した試算です。`);
+  document.getElementById('chartNote').textContent=notes.join('　');
+
+  // 収支表
+  let cur2=asset0;
+  const rows=[];
+  for(let i=0;i<=years;i++){
+    const age=retireAge+i;
+    if(i%5===0||i===years){
+      const mi=net+(age>=extraS&&age<extraE?extraInc:0);
+      const ev=getEvCostAtAge(age)*12;
+      const inf=Math.pow(1+infl,i);
+      rows.push({age,asset:Math.round(cur2),inc:Math.round(mi*12),fix:Math.round(monthExp*12*inf),ev:Math.round(ev*inf),bal:Math.round(mi*12-(monthExp+ev/12)*12*inf)});
+    }
+    if(i<years){
+      const age2=retireAge+i;
+      const mi=net+(age2>=extraS&&age2<extraE?extraInc:0);
+      const ev=getEvCostAtAge(age2);
+      cur2=cur2*(1+rate)+(mi-monthExp-ev)*12*Math.pow(1+infl,i);
+    }
+  }
+
+  let th='<thead><tr>';
+  ['年齢','資産残高','年間手取り','固定支出','イベント支出','年間収支'].forEach(h=>{
+    th+=`<th${h==='年齢'?'':' style="text-align:right"'}>${h}</th>`;
+  });
+  th+='</tr></thead><tbody>';
+  rows.forEach(r=>{
+    const bc=r.bal>=0?'var(--green)':'var(--red)';
+    const ac=r.asset<0?'var(--red)':'inherit';
+    th+=`<tr>
+      <td>${r.age}歳</td>
+      <td style="color:${ac}">${r.asset.toLocaleString()}万円</td>
+      <td>${r.inc.toLocaleString()}万円</td>
+      <td>${r.fix.toLocaleString()}万円</td>
+      <td style="color:#7a6020">${r.ev.toLocaleString()}万円</td>
+      <td style="color:${bc}">${r.bal>=0?'+':''}${r.bal.toLocaleString()}万円</td>
+    </tr>`;
+  });
+  th+='</tbody>';
+  document.getElementById('resTable').innerHTML=th;
+  // calc後も未購入時はロックを維持
+  if(!hasPurchased){ applyLock(); }
+}
+
+/* ─ SNSシェア ─ */
+function getShareText(){
+  const v4=document.getElementById('v4').textContent;
+  const v3=document.getElementById('v3').textContent;
+  return encodeURIComponent(`老後のシミュレーションをしました。月間収支${v3}、資産枯渇予測：${v4}。あなたも試してみませんか？ #老後設計ナビ #老後資金`);
+}
+function shareTwitter(){window.open(`https://twitter.com/intent/tweet?text=${getShareText()}&url=${encodeURIComponent(location.href)}`,'_blank')}
+function shareLine(){window.open(`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(location.href)}&text=${getShareText()}`,'_blank')}
+function shareFacebook(){window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}`,'_blank')}
+function copyUrl(){navigator.clipboard.writeText(location.href).then(()=>alert('URLをコピーしました。')).catch(()=>alert('URLのコピーに失敗しました。'))}
+function scrollToContact(){document.getElementById('contact').scrollIntoView({behavior:'smooth'})}
+
+/* ─ リセット・クリア ─ */
+const DEFAULTS={
+  age:45, retireAge:65, lifeAge:90,
+  kiso:6.5, kosei:10, otherIncome:0,
+  jukyuAge:65,
+  extraIncome:5, extraStart:65, extraEnd:75,
+  rent:6, food:6, utility:2, medical:3, taste:1, leisure:2, other:2,
+  asset:2000, rate:2, inflation:1.5
+};
+function resetAll(){
+  if(!confirm('すべての入力値を初期値に戻します。よろしいですか？')) return;
+  Object.entries(DEFAULTS).forEach(([id,val])=>{
+    const el=document.getElementById(id);
+    if(el) el.value=val;
+  });
+  document.getElementById('nenkinType').value='both';
+  manualMode=false;
+  document.querySelector('.btn-toggle').textContent='控除額を手動編集';
+  document.getElementById('autoNote').textContent='※概算自動計算（75歳未満基準）';
+  document.getElementById('autoNote').style.color='var(--ink3)';
+  // イベント行をリセット
+  document.getElementById('evBody').innerHTML='';
+  evId=0;
+  defaultEvs.forEach(e=>addEvent(e.name,e.amount,e.s,e.e));
+  clearResults();
+  updateJukyu();
+  updateExtraSub();
+  updateExpSub();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function clearResults(){
+  document.getElementById('results').style.display='none';
+  if(chartInst){chartInst.destroy();chartInst=null;}
+}
+
+/* ─ 初期化 ─ */
+defaultEvs.forEach(e=>addEvent(e.name,e.amount,e.s,e.e));
+updateJukyu();
+updateExtraSub();
+updateExpSub();
+// ページ読み込み時にロックを適用（未購入状態）
+applyLock();
+</script>
+</body>
+</html>
